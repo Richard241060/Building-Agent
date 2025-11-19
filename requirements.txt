@@ -1,0 +1,22 @@
+# BA1.0 Requirements - Fixed Versions
+
+# Core Framework
+gradio==4.44.0
+
+# AI & LLM - UPDATED to latest compatible
+anthropic>=0.72.0
+
+# HTTP & API
+requests>=2.32.3
+
+# System Monitoring
+psutil>=6.1.0
+
+# Environment Variables
+python-dotenv>=1.0.1
+
+# Pydantic - use compatible version
+pydantic>=2.11.0
+
+# Websockets
+websockets>=12.0

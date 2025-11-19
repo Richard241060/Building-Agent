@@ -1,0 +1,30 @@
+# Building Agent - GitHub Push Reminder
+
+AKTUELLER STATUS:
+- Building Agent v1.0 ist entwickelt
+- Lokale Dateien sind bereit
+- GitHub Repository existiert
+
+NÄCHSTER SCHRITT: GITHUB PUSH
+
+Schnellste Methoden:
+1. Git Bash öffnen
+2. cd E:/Building_Agent
+3. ./setup_git.sh ausführen
+
+Manuelle Methode:
+```bash
+cd E:/Building_Agent
+git init
+git add .
+git commit -m "Initial commit: Building Agent BA1.0"
+git branch -M main
+git remote add origin https://github.com/Richard241060/Building-Agent.git
+git push -u origin main
+```
+
+NACH DEM PUSH:
+- Diesen Reminder löschen
+- Nächstes Feature beginnen
+
+WICHTIG: Nicht vergessen zu pushen!
