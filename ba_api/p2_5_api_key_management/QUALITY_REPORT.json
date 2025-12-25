@@ -1,0 +1,3125 @@
+{
+  "total_files": 30,
+  "files_with_issues": 0,
+  "total_issues": 131,
+  "total_fixes": 130,
+  "all_passed": true,
+  "detailed_results": [
+    {
+      "filename": "ba_api/core/__init__.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 0,
+        "total_fixes": 0,
+        "iterations": 1,
+        "total_execution_time": 0.0008225440979003906,
+        "issues_by_severity": {},
+        "issues_by_category": {},
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0002090930938720703,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.415963"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 8.702278137207031e-05,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.416295"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 6.9141387939453125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.416499"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/core/config.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 6,
+        "total_fixes": 6,
+        "iterations": 1,
+        "total_execution_time": 0.0012848377227783203,
+        "issues_by_severity": {
+          "info": 6
+        },
+        "issues_by_category": {
+          "code_style": 6
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00016236305236816406,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.416944"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/config.py",
+                "line_number": 8,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.417629"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/config.py",
+                "line_number": 12,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.417633"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/config.py",
+                "line_number": 17,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.417635"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/config.py",
+                "line_number": 22,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.417637"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/config.py",
+                "line_number": 25,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.417638"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/config.py",
+                "line_number": 29,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.417639"
+              }
+            ],
+            "fixes_applied": 6,
+            "execution_time": 0.00043511390686035156,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.417215"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 6.198883056640625e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.418083"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/core/security.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 5,
+        "total_fixes": 5,
+        "iterations": 1,
+        "total_execution_time": 0.0014622211456298828,
+        "issues_by_severity": {
+          "info": 5
+        },
+        "issues_by_category": {
+          "code_style": 5
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00024008750915527344,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.418549"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/security.py",
+                "line_number": 10,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.419366"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/security.py",
+                "line_number": 23,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.419369"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/security.py",
+                "line_number": 26,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.419370"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/security.py",
+                "line_number": 36,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.419372"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/core/security.py",
+                "line_number": 39,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.419373"
+              }
+            ],
+            "fixes_applied": 5,
+            "execution_time": 0.0004734992980957031,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.418905"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.0067901611328125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.419868"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/database/__init__.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 0,
+        "total_fixes": 0,
+        "iterations": 1,
+        "total_execution_time": 0.0004239082336425781,
+        "issues_by_severity": {},
+        "issues_by_category": {},
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 2.765655517578125e-05,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.420325"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 3.7670135498046875e-05,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.420453"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.291534423828125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.420594"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/database/connection.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 4,
+        "total_fixes": 4,
+        "iterations": 1,
+        "total_execution_time": 0.002000570297241211,
+        "issues_by_severity": {
+          "info": 4
+        },
+        "issues_by_category": {
+          "code_style": 4
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00024080276489257812,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.421029"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/connection.py",
+                "line_number": 10,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.421811"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/connection.py",
+                "line_number": 14,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.421814"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/connection.py",
+                "line_number": 19,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.421815"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/connection.py",
+                "line_number": 24,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.421816"
+              }
+            ],
+            "fixes_applied": 4,
+            "execution_time": 0.00044226646423339844,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.421380"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.9604644775390625e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.422886"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/database/models.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 2,
+        "total_fixes": 2,
+        "iterations": 1,
+        "total_execution_time": 0.0011484622955322266,
+        "issues_by_severity": {
+          "info": 2
+        },
+        "issues_by_category": {
+          "code_style": 2
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00034308433532714844,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.423413"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/models.py",
+                "line_number": 20,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.424096"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/models.py",
+                "line_number": 26,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.424098"
+              }
+            ],
+            "fixes_applied": 2,
+            "execution_time": 0.00023317337036132812,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.423871"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.0067901611328125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.424418"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/database/crud.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 24,
+        "total_fixes": 24,
+        "iterations": 1,
+        "total_execution_time": 0.005991220474243164,
+        "issues_by_severity": {
+          "info": 24
+        },
+        "issues_by_category": {
+          "code_style": 24
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.001190185546875,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.424866"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 11,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428915"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 15,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428918"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 20,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428919"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 30,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428920"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 45,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428922"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 48,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428923"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 56,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428924"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 64,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428925"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 73,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428927"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 76,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428928"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 84,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428929"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 92,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428930"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 101,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428932"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 109,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428933"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 122,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428934"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 125,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428935"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 145,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428937"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 165,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428939"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 168,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428940"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 174,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428942"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 212,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428944"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 216,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428946"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 223,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428947"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/database/crud.py",
+                "line_number": 225,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.428948"
+              }
+            ],
+            "fixes_applied": 24,
+            "execution_time": 0.0027964115142822266,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.426165"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.0067901611328125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.430711"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/api/__init__.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 0,
+        "total_fixes": 0,
+        "iterations": 1,
+        "total_execution_time": 0.0004246234893798828,
+        "issues_by_severity": {},
+        "issues_by_category": {},
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 2.765655517578125e-05,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.431210"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 3.910064697265625e-05,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.431342"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.291534423828125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.431489"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/api/schemas/key_schemas.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 1,
+        "total_fixes": 1,
+        "iterations": 1,
+        "total_execution_time": 0.001558542251586914,
+        "issues_by_severity": {
+          "warning": 1
+        },
+        "issues_by_category": {
+          "import": 1
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00023865699768066406,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.431930"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "import",
+                "severity": "warning",
+                "message": "Unused import: datetime",
+                "file_path": "ba_api/api/schemas/key_schemas.py",
+                "line_number": 4,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove unused import 'datetime'",
+                "timestamp": "2025-12-05T16:22:40.432624"
+              }
+            ],
+            "fixes_applied": 1,
+            "execution_time": 0.0005543231964111328,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.432278"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.5299530029296875e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.433340"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/api/schemas/usage_schemas.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 0,
+        "total_fixes": 0,
+        "iterations": 1,
+        "total_execution_time": 0.0006461143493652344,
+        "issues_by_severity": {},
+        "issues_by_category": {},
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 8.106231689453125e-05,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.433819"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00019741058349609375,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.434010"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.291534423828125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.434322"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/api/dependencies.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 13,
+        "total_fixes": 13,
+        "iterations": 1,
+        "total_execution_time": 0.0023725032806396484,
+        "issues_by_severity": {
+          "info": 13
+        },
+        "issues_by_category": {
+          "code_style": 13
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00042629241943359375,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.434750"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 16,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436280"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 19,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436282"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 22,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436283"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 27,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436284"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 33,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436285"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 39,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436287"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 46,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436288"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 49,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436288"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 56,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436290"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 59,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436291"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 62,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436291"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 77,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436293"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/dependencies.py",
+                "line_number": 80,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.436294"
+              }
+            ],
+            "fixes_applied": 13,
+            "execution_time": 0.0007236003875732422,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.435579"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.0067901611328125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.436977"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/api/routes/key_management.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 11,
+        "total_fixes": 11,
+        "iterations": 1,
+        "total_execution_time": 0.0026993751525878906,
+        "issues_by_severity": {
+          "info": 11
+        },
+        "issues_by_category": {
+          "code_style": 11
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0005402565002441406,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.437556"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 29,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439228"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 31,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439230"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 35,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439232"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 56,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439234"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 58,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439235"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 61,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439236"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 83,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439238"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 85,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439239"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 89,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439240"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 99,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439241"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/key_management.py",
+                "line_number": 101,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.439242"
+              }
+            ],
+            "fixes_applied": 11,
+            "execution_time": 0.0010395050048828125,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.438212"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.76837158203125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.440086"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/api/routes/usage_tracking.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 5,
+        "total_fixes": 5,
+        "iterations": 1,
+        "total_execution_time": 0.0021963119506835938,
+        "issues_by_severity": {
+          "info": 5
+        },
+        "issues_by_category": {
+          "code_style": 5
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0002510547637939453,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.440772"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/usage_tracking.py",
+                "line_number": 15,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.442241"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/usage_tracking.py",
+                "line_number": 18,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.442245"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/usage_tracking.py",
+                "line_number": 31,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.442249"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/usage_tracking.py",
+                "line_number": 33,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.442251"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/api/routes/usage_tracking.py",
+                "line_number": 36,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.442253"
+              }
+            ],
+            "fixes_applied": 5,
+            "execution_time": 0.0010333061218261719,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.441235"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.0067901611328125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.442788"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/services/__init__.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 0,
+        "total_fixes": 0,
+        "iterations": 1,
+        "total_execution_time": 0.0004200935363769531,
+        "issues_by_severity": {},
+        "issues_by_category": {},
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 2.765655517578125e-05,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.443256"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 3.719329833984375e-05,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.443388"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.0531158447265625e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.443532"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/services/rate_limiter.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 15,
+        "total_fixes": 14,
+        "iterations": 1,
+        "total_execution_time": 0.00244140625,
+        "issues_by_severity": {
+          "warning": 1,
+          "info": 14
+        },
+        "issues_by_category": {
+          "code_style": 15
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0004367828369140625,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.443961"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "warning",
+                "message": "Line too long (102 > 100 characters)",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 13,
+                "column": null,
+                "code_snippet": "        self._counters: Dict[str, Dict[str, int]] ...",
+                "auto_fixable": false,
+                "fix_suggestion": "Break line into multiple lines",
+                "timestamp": "2025-12-05T16:22:40.445435"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 10,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445456"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 15,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445457"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 19,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445458"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 23,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445459"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 30,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445460"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 35,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445462"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 39,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445462"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 43,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445463"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 47,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445464"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 51,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445465"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 58,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445466"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 62,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445467"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 64,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445468"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/services/rate_limiter.py",
+                "line_number": 68,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.445469"
+              }
+            ],
+            "fixes_applied": 14,
+            "execution_time": 0.0009596347808837891,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.444518"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.5299530029296875e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.446257"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/utils/__init__.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 0,
+        "total_fixes": 0,
+        "iterations": 1,
+        "total_execution_time": 0.0004131793975830078,
+        "issues_by_severity": {},
+        "issues_by_category": {},
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 2.384185791015625e-05,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.446740"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 3.62396240234375e-05,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.446868"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.291534423828125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.447009"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/utils/logging.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 4,
+        "total_fixes": 4,
+        "iterations": 1,
+        "total_execution_time": 0.0015172958374023438,
+        "issues_by_severity": {
+          "info": 4
+        },
+        "issues_by_category": {
+          "code_style": 4
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0001633167266845703,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.447467"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/utils/logging.py",
+                "line_number": 10,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.448108"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/utils/logging.py",
+                "line_number": 18,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.448110"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/utils/logging.py",
+                "line_number": 27,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.448112"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/utils/logging.py",
+                "line_number": 30,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.448113"
+              }
+            ],
+            "fixes_applied": 4,
+            "execution_time": 0.0003769397735595703,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.447742"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 1.4543533325195312e-05,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.448708"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/utils/exceptions.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 0,
+        "total_fixes": 0,
+        "iterations": 1,
+        "total_execution_time": 0.0007932186126708984,
+        "issues_by_severity": {},
+        "issues_by_category": {},
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00013566017150878906,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.449664"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0001914501190185547,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.449915"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.291534423828125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.450225"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/main.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 3,
+        "total_fixes": 3,
+        "iterations": 1,
+        "total_execution_time": 0.002771139144897461,
+        "issues_by_severity": {
+          "info": 3
+        },
+        "issues_by_category": {
+          "code_style": 3
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00048279762268066406,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.450757"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/main.py",
+                "line_number": 37,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.452412"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/main.py",
+                "line_number": 41,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.452414"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/main.py",
+                "line_number": 49,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.452415"
+              }
+            ],
+            "fixes_applied": 3,
+            "execution_time": 0.0010650157928466797,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.451361"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.0067901611328125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.453340"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/tests/__init__.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 0,
+        "total_fixes": 0,
+        "iterations": 1,
+        "total_execution_time": 0.0006618499755859375,
+        "issues_by_severity": {},
+        "issues_by_category": {},
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 6.4849853515625e-05,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.454313"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.076957702636719e-05,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.454596"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.0067901611328125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.454763"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/tests/conftest.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 4,
+        "total_fixes": 4,
+        "iterations": 1,
+        "total_execution_time": 0.001964092254638672,
+        "issues_by_severity": {
+          "info": 4
+        },
+        "issues_by_category": {
+          "code_style": 4
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00025391578674316406,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.455201"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/conftest.py",
+                "line_number": 18,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.456206"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/conftest.py",
+                "line_number": 22,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.456208"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/conftest.py",
+                "line_number": 25,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.456209"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/conftest.py",
+                "line_number": 27,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.456210"
+              }
+            ],
+            "fixes_applied": 4,
+            "execution_time": 0.0006496906280517578,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.455568"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.0067901611328125e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.456856"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/tests/test_key_management.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 13,
+        "total_fixes": 13,
+        "iterations": 1,
+        "total_execution_time": 0.004508495330810547,
+        "issues_by_severity": {
+          "warning": 1,
+          "info": 12
+        },
+        "issues_by_category": {
+          "import": 1,
+          "code_style": 12
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0007102489471435547,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.457735"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "import",
+                "severity": "warning",
+                "message": "Unused import: pytest",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 2,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove unused import 'pytest'",
+                "timestamp": "2025-12-05T16:22:40.459663"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 16,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460371"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 36,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460378"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 46,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460381"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 61,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460384"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 74,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460387"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 80,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460389"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 93,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460392"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 106,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460395"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 113,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460397"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 132,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460401"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 139,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460403"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_key_management.py",
+                "line_number": 145,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.460405"
+              }
+            ],
+            "fixes_applied": 13,
+            "execution_time": 0.0018703937530517578,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.458555"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 1.2874603271484375e-05,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.461999"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/tests/test_rate_limiting.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 7,
+        "total_fixes": 7,
+        "iterations": 1,
+        "total_execution_time": 0.002243518829345703,
+        "issues_by_severity": {
+          "warning": 1,
+          "info": 6
+        },
+        "issues_by_category": {
+          "import": 1,
+          "code_style": 6
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0003685951232910156,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.463183"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "import",
+                "severity": "warning",
+                "message": "Unused import: pytest",
+                "file_path": "ba_api/tests/test_rate_limiting.py",
+                "line_number": 2,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove unused import 'pytest'",
+                "timestamp": "2025-12-05T16:22:40.464225"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_rate_limiting.py",
+                "line_number": 15,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.464528"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_rate_limiting.py",
+                "line_number": 23,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.464529"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_rate_limiting.py",
+                "line_number": 41,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.464531"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_rate_limiting.py",
+                "line_number": 48,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.464533"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_rate_limiting.py",
+                "line_number": 56,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.464534"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_rate_limiting.py",
+                "line_number": 63,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.464535"
+              }
+            ],
+            "fixes_applied": 7,
+            "execution_time": 0.0008597373962402344,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.463683"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 5.245208740234375e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.465265"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/tests/test_usage_tracking.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 9,
+        "total_fixes": 9,
+        "iterations": 1,
+        "total_execution_time": 0.002646923065185547,
+        "issues_by_severity": {
+          "warning": 1,
+          "info": 8
+        },
+        "issues_by_category": {
+          "import": 1,
+          "code_style": 8
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.00041747093200683594,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.465889"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "import",
+                "severity": "warning",
+                "message": "Unused import: pytest",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 2,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove unused import 'pytest'",
+                "timestamp": "2025-12-05T16:22:40.467075"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 14,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.467448"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 20,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.467449"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 35,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.467451"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 41,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.467453"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 55,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.467454"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 68,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.467456"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 75,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.467457"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_usage_tracking.py",
+                "line_number": 82,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.467458"
+              }
+            ],
+            "fixes_applied": 9,
+            "execution_time": 0.0010020732879638672,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.466464"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.5299530029296875e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.468313"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "ba_api/tests/test_admin_auth.py",
+      "result": {
+        "overall_status": "PASSED",
+        "total_issues": 5,
+        "total_fixes": 5,
+        "iterations": 1,
+        "total_execution_time": 0.0014722347259521484,
+        "issues_by_severity": {
+          "warning": 1,
+          "info": 4
+        },
+        "issues_by_category": {
+          "import": 1,
+          "code_style": 4
+        },
+        "gate_results": [
+          {
+            "gate_name": "PostGenerationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 0.0002315044403076172,
+            "metadata": {
+              "checks_performed": {
+                "markdown": true,
+                "strings": true,
+                "syntax": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.469015"
+          },
+          {
+            "gate_name": "PreIntegrationGate",
+            "passed": true,
+            "issues": [
+              {
+                "category": "import",
+                "severity": "warning",
+                "message": "Unused import: pytest",
+                "file_path": "ba_api/tests/test_admin_auth.py",
+                "line_number": 2,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove unused import 'pytest'",
+                "timestamp": "2025-12-05T16:22:40.469662"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_admin_auth.py",
+                "line_number": 13,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.469838"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_admin_auth.py",
+                "line_number": 23,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.469840"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_admin_auth.py",
+                "line_number": 33,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.469841"
+              },
+              {
+                "category": "code_style",
+                "severity": "info",
+                "message": "Trailing whitespace found",
+                "file_path": "ba_api/tests/test_admin_auth.py",
+                "line_number": 43,
+                "column": null,
+                "code_snippet": null,
+                "auto_fixable": true,
+                "fix_suggestion": "Remove trailing whitespace",
+                "timestamp": "2025-12-05T16:22:40.469843"
+              }
+            ],
+            "fixes_applied": 5,
+            "execution_time": 0.00048732757568359375,
+            "metadata": {
+              "checks_performed": {
+                "imports": true,
+                "code_style": true,
+                "security": true
+              }
+            },
+            "timestamp": "2025-12-05T16:22:40.469361"
+          },
+          {
+            "gate_name": "ContinuousValidationGate",
+            "passed": true,
+            "issues": [],
+            "fixes_applied": 0,
+            "execution_time": 4.5299530029296875e-06,
+            "metadata": {
+              "checks_performed": {
+                "performance": true
+              },
+              "validation_interval": 300
+            },
+            "timestamp": "2025-12-05T16:22:40.470342"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "feature_name": "ba_api",
+  "total_cost": 0.24165199999999998,
+  "calls": 4,
+  "files_generated": 16,
+  "timestamp": "2025-12-05T14:32:19.148279",
+  "quality_gates": {
+    "total_issues": 161,
+    "total_fixes": 160,
+    "all_passed": true,
+    "files_with_issues": 0
+  }
+}

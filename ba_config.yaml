@@ -1,0 +1,128 @@
+# BA Configuration File
+# Version: 1.0
+
+# ═══════════════════════════════════════════════════════════════
+# GENERAL SETTINGS
+# ═══════════════════════════════════════════════════════════════
+
+version: "1.0"
+debug: false
+
+# ═══════════════════════════════════════════════════════════════
+# OLLAMA MODELS
+# ═══════════════════════════════════════════════════════════════
+
+models:
+  ollama_base_url: "http://localhost:11434"
+  
+  # Model assignments
+  default: "llama3.1:8b"
+  kontakt: "llama3.1:8b"
+  meister: "qwen2.5:7b"
+  arbeiter: "qwen2.5:7b"
+  analyzer: "qwen2.5-coder:14b"
+  coder: "qwen2.5-coder:14b"
+
+# ═══════════════════════════════════════════════════════════════
+# MEMORY SYSTEM
+# ═══════════════════════════════════════════════════════════════
+
+memory:
+  provider: "chromadb"
+  persist_directory: "./ba_memory_v2/chroma_db"
+  
+  # Collection settings
+  collections:
+    conversation:
+      enabled: true
+      max_age_days: null  # Never delete
+    working:
+      enabled: true
+      cleanup_after_task: true
+    longterm:
+      enabled: true
+      max_items: 10000
+    code:
+      enabled: true
+      max_items: 5000
+
+# ═══════════════════════════════════════════════════════════════
+# LOGGING
+# ═══════════════════════════════════════════════════════════════
+
+logging:
+  level: "INFO"              # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "simple"           # simple or json
+  file: "logs/ba.log"
+  rotation_size: 10485760    # 10 MB
+  backup_count: 5
+  console: true
+
+# ═══════════════════════════════════════════════════════════════
+# SERVER
+# ═══════════════════════════════════════════════════════════════
+
+server:
+  host: "127.0.0.1"
+  port: 7860
+  share: false              # Gradio share link
+
+# ═══════════════════════════════════════════════════════════════
+# CACHING
+# ═══════════════════════════════════════════════════════════════
+
+cache:
+  enabled: true
+  ttl: 3600                # Default TTL in seconds (1 hour)
+  max_size: 1000           # Max entries per cache
+  
+  # Named caches
+  caches:
+    tool_results:
+      max_size: 500
+      ttl: 300            # 5 minutes
+    llm_responses:
+      max_size: 200
+      ttl: 1800           # 30 minutes
+
+# ═══════════════════════════════════════════════════════════════
+# TOOLS
+# ═══════════════════════════════════════════════════════════════
+
+tools:
+  enabled: true
+  timeout: 30              # Seconds
+  max_retries: 3
+
+# ═══════════════════════════════════════════════════════════════
+# ENVIRONMENT OVERRIDES
+# ═══════════════════════════════════════════════════════════════
+
+environments:
+  
+  # Development
+  dev:
+    debug: true
+    logging:
+      level: "DEBUG"
+    cache:
+      enabled: false      # Disable for development
+  
+  # Testing
+  test:
+    debug: false
+    logging:
+      level: "INFO"
+      file: "logs/ba_test.log"
+    memory:
+      persist_directory: "./test_memory"
+  
+  # Production
+  prod:
+    debug: false
+    logging:
+      level: "WARNING"
+      format: "json"
+    cache:
+      enabled: true
+      ttl: 7200           # 2 hours in production

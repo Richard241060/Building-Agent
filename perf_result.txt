@@ -1,0 +1,18 @@
+Der Befehl "chcp" ist entweder falsch geschrieben oder
+konnte nicht gefunden werden.
+============================================
+BA PERFORMANCE QUICK TEST
+============================================
+
+[1] Teste Ollama mit kleinem Modell...
+llama3.2:1b: 2.4s
+
+[2] Teste Standard-Modell...
+llama3.1:8b: 11.2s
+
+[3] Teste grosses Modell (BOTTLENECK?)...
+qwen2.5-coder:14b: 19.4s
+
+============================================
+FERTIG
+============================================

@@ -1,0 +1,1881 @@
+I'll generate all the code files for the BA1.0 AI Factory System Phase 2. Let me start with the core modules and work through systematically.
+
+```filepath
+E:\Building_Agent\ba_factory\__init__.py
+```
+
+```python
+"""
+BA Factory - AI Factory System for Building Agent 1.0
+
+This module transforms BA into a complete AI Factory that can generate 
+new AI systems, export components, and provide remote access capabilities.
+
+Version: 2.0
+Author: Feature Builder V3
+"""
+
+from .feature_builder_core import FeatureBuilderCore, FeatureSpec, GenerationResult, generate_feature
+from .template_manager import TemplateManager
+from .quality_gates import QualityGates
+from .blueprint_manager import BlueprintManager
+
+__version__ = "2.0.0"
+__author__ = "Feature Builder V3"
+
+__all__ = [
+    "FeatureBuilderCore",
+    "FeatureSpec", 
+    "GenerationResult",
+    "generate_feature",
+    "TemplateManager",
+    "QualityGates",
+    "BlueprintManager"
+]
+```
+
+```filepath
+E:\Building_Agent\ba_factory\feature_builder_core.py
+```
+
+```python
+"""
+Feature Builder Core - Integriert Feature Builder V3 in BA1.0
+
+Ermöglicht automatische Generierung von Features für neue KI-Systeme.
+"""
+
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Any
+import anthropic
+import os
+import re
+import subprocess
+from pathlib import Path
+
+
+@dataclass
+class FeatureSpec:
+    """Spezifikation für ein zu generierendes Feature."""
+    name: str
+    description: str
+    target_project: str
+    include_tests: bool = True
+    include_docs: bool = True
+    template_type: Optional[str] = None  # "plugin", "microservice", "gui", etc.
+    dependencies: List[str] = None
+    
+    def __post_init__(self):
+        if self.dependencies is None:
+            self.dependencies = []
+
+
+@dataclass
+class GenerationResult:
+    """Ergebnis einer Feature-Generierung."""
+    success: bool
+    feature_name: str
+    files_generated: List[str]
+    tests_passed: bool
+    cost: float
+    errors: List[str] = None
+    
+    def __post_init__(self):
+        if self.errors is None:
+            self.errors = []
+
+
+class FeatureBuilderCore:
+    """
+    Core Feature Builder Integration.
+    
+    Nutzt Anthropic API mit Feature Builder V3 Prompting
+    für automatische Feature-Generierung.
+    """
+    
+    def __init__(self, api_key: Optional[str] = None):
+        """
+        Initialize Feature Builder Core.
+        
+        Args:
+            api_key: Anthropic API Key (falls None, aus ENV)
+            
+        Raises:
+            ValueError: Wenn API Key nicht gefunden
+        """
+        self.api_key = api_key or os.getenv("ANTHROPIC_API_KEY")
+        if not self.api_key:
+            raise ValueError("ANTHROPIC_API_KEY not found in environment or parameters")
+        
+        self.client = anthropic.Anthropic(api_key=self.api_key)
+        self.model = "claude-3-5-sonnet-20241022"  # Updated model name
+        
+    def generate_feature(self, spec: FeatureSpec) -> GenerationResult:
+        """
+        Generiert ein komplettes Feature basierend auf Spec.
+        
+        Args:
+            spec: Feature Spezifikation
+            
+        Returns:
+            GenerationResult mit Status und Details
+        """
+        print(f"\n[FEATURE BUILDER] Generating: {spec.name}")
+        print(f"[TARGET] {spec.target_project}")
+        
+        # Feature Builder Prompt erstellen
+        prompt = self._build_feature_prompt(spec)
+        
+        # API Call
+        try:
+            response = self.client.messages.create(
+                model=self.model,
+                max_tokens=8000,
+                messages=[{
+                    "role": "user",
+                    "content": prompt
+                }]
+            )
+            
+            # Response parsen
+            files_generated = self._parse_and_save_response(
+                response.content[0].text,
+                spec.target_project
+            )
+            
+            # Tests ausführen wenn requested
+            tests_passed = True
+            if spec.include_tests and files_generated:
+                tests_passed = self._run_generated_tests(files_generated)
+            
+            # Kosten berechnen
+            cost = self._calculate_cost(response.usage)
+            
+            return GenerationResult(
+                success=True,
+                feature_name=spec.name,
+                files_generated=files_generated,
+                tests_passed=tests_passed,
+                cost=cost
+            )
+            
+        except Exception as e:
+            print(f"[ERROR] Feature generation failed: {e}")
+            return GenerationResult(
+                success=False,
+                feature_name=spec.name,
+                files_generated=[],
+                tests_passed=False,
+                cost=0.0,
+                errors=[str(e)]
+            )
+    
+    def _build_feature_prompt(self, spec: FeatureSpec) -> str:
+        """Erstellt Feature Builder Prompt."""
+        prompt = f"""You are Feature Builder V3 for the BA1.0 AI Factory System.
+
+FEATURE SPECIFICATION:
+Name: {spec.name}
+Description: {spec.description}
+Target Project: {spec.target_project}
+
+REQUIREMENTS:
+- Generate complete, production-ready code
+- Include comprehensive error handling
+- Add detailed docstrings (Google style)
+- Follow Python 3.13 best practices
+- Use type hints everywhere
+- No TODO placeholders - complete implementations only
+
+"""
+        
+        if spec.include_tests:
+            prompt += """
+TESTING:
+- Generate pytest test suite
+- Include unit tests for all functions
+- Add integration tests where applicable
+- Aim for 80%+ coverage
+"""
+        
+        if spec.template_type:
+            prompt += f"""
+TEMPLATE TYPE: {spec.template_type}
+- Follow BA1.0 {spec.template_type} architecture
+- Use established patterns from BA1.0
+- Ensure compatibility with existing components
+"""
+        
+        if spec.dependencies:
+            prompt += f"""
+DEPENDENCIES: {', '.join(spec.dependencies)}
+- Import and use these dependencies
+- Handle version compatibility
+- Add to requirements.txt
+"""
+        
+        prompt += """
+
+OUTPUT FORMAT:
+Generate files using this exact format:
+
+```filepath
+E:\\path\\to\\file.py
+```
+
+```python
+# Complete file content here
+```
+
+Generate all necessary files including:
+1. Main implementation file(s)
+2. Test file(s) if requested
+3. __init__.py files
+4. README.md with usage examples
+5. requirements.txt if new dependencies
+
+Ensure code passes Quality Gates:
+- No syntax errors
+- Proper imports
+- Type hints everywhere
+- Comprehensive docstrings
+- Full error handling
+- Complete implementations (no stubs)
+"""
+        
+        return prompt
+    
+    def _parse_and_save_response(
+        self, 
+        response_text: str, 
+        target_project: str
+    ) -> List[str]:
+        """
+        Parst API Response und speichert generierte Files.
+        
+        Args:
+            response_text: API Response Text
+            target_project: Ziel-Projekt Pfad
+            
+        Returns:
+            Liste der erstellten Dateipfade
+        """
+        files_created = []
+        
+        # Regex pattern für filepath blocks
+        filepath_pattern = r'```filepath\s*\n([^\n]+)\s*\n```\s*\n```python\s*\n(.*?)\n```'
+        
+        matches = re.findall(filepath_pattern, response_text, re.DOTALL)
+        
+        for filepath, content in matches:
+            filepath = filepath.strip()
+            
+            try:
+                self._save_file(filepath, content.strip())
+                files_created.append(filepath)
+            except Exception as e:
+                print(f"[ERROR] Failed to save {filepath}: {e}")
+        
+        if not files_created:
+            # Fallback: Simple line-by-line parsing
+            files_created = self._fallback_parse_response(response_text, target_project)
+        
+        return files_created
+    
+    def _fallback_parse_response(self, response_text: str, target_project: str) -> List[str]:
+        """
+        Fallback parsing wenn regex nicht funktioniert.
+        
+        Args:
+            response_text: Response Text
+            target_project: Target Project Path
+            
+        Returns:
+            Liste erstellter Dateien
+        """
+        files_created = []
+        lines = response_text.split('\n')
+        current_file = None
+        current_content = []
+        in_code_block = False
+        
+        for line in lines:
+            if line.startswith('```filepath'):
+                # Reset state
+                current_file = None
+                current_content = []
+                in_code_block = False
+                
+            elif line.startswith('E:\\') and not in_code_block:
+                current_file = line.strip()
+                
+            elif line.startswith('```python') and current_file:
+                in_code_block = True
+                current_content = []
+                
+            elif line.startswith('```') and in_code_block and current_file:
+                # Ende des Code-Blocks
+                if current_content:
+                    try:
+                        content = '\n'.join(current_content)
+                        self._save_file(current_file, content)
+                        files_created.append(current_file)
+                    except Exception as e:
+                        print(f"[ERROR] Failed to save {current_file}: {e}")
+                
+                current_file = None
+                current_content = []
+                in_code_block = False
+                
+            elif in_code_block and current_file:
+                current_content.append(line)
+        
+        return files_created
+    
+    def _save_file(self, filepath: str, content: str):
+        """
+        Speichert generierten File.
+        
+        Args:
+            filepath: Dateipfad
+            content: Dateiinhalt
+        """
+        try:
+            path = Path(filepath)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            
+            with open(path, 'w', encoding='utf-8') as f:
+                f.write(content)
+            
+            print(f"[CREATED] {filepath}")
+            
+        except Exception as e:
+            print(f"[ERROR] Could not save {filepath}: {e}")
+            raise
+    
+    def _run_generated_tests(self, files: List[str]) -> bool:
+        """
+        Führt generierte Tests aus.
+        
+        Args:
+            files: Liste aller generierten Dateien
+            
+        Returns:
+            True wenn alle Tests passed
+        """
+        test_files = [f for f in files if 'test_' in Path(f).name and f.endswith('.py')]
+        if not test_files:
+            return True
+        
+        print(f"[TESTING] Running tests for {len(test_files)} test files")
+        
+        for test_file in test_files:
+            try:
+                result = subprocess.run(
+                    ['python', '-m', 'pytest', test_file, '-v'],
+                    capture_output=True,
+                    text=True,
+                    cwd=Path(test_file).parent
+                )
+                
+                if result.returncode != 0:
+                    print(f"[TEST FAILED] {test_file}")
+                    print(result.stdout)
+                    print(result.stderr)
+                    return False
+                else:
+                    print(f"[TEST PASSED] {test_file}")
+                    
+            except Exception as e:
+                print(f"[TEST ERROR] {test_file}: {e}")
+                return False
+        
+        return True
+    
+    def _calculate_cost(self, usage) -> float:
+        """
+        Berechnet API Kosten.
+        
+        Args:
+            usage: API Usage Object
+            
+        Returns:
+            Kosten in USD
+        """
+        # Claude 3.5 Sonnet Pricing (Stand 2024)
+        input_cost = usage.input_tokens * 0.003 / 1000
+        output_cost = usage.output_tokens * 0.015 / 1000
+        total_cost = input_cost + output_cost
+        
+        print(f"[COST] Input tokens: {usage.input_tokens}, Output tokens: {usage.output_tokens}")
+        print(f"[COST] Total cost: ${total_cost:.4f}")
+        
+        return total_cost
+
+
+# Convenience Functions
+
+def generate_feature(
+    name: str,
+    description: str,
+    target_project: str,
+    **kwargs
+) -> GenerationResult:
+    """
+    Convenience function für Feature-Generierung.
+    
+    Args:
+        name: Feature Name
+        description: Feature Beschreibung
+        target_project: Ziel-Projekt Pfad
+        **kwargs: Weitere FeatureSpec Parameter
+        
+    Returns:
+        GenerationResult
+        
+    Example:
+        >>> result = generate_feature(
+        ...     name="User Authentication",
+        ...     description="JWT-based user authentication system",
+        ...     target_project="E:\\NewKI\\",
+        ...     template_type="microservice"
+        ... )
+        >>> print(f"Generated {len(result.files_generated)} files")
+    """
+    spec = FeatureSpec(
+        name=name,
+        description=description,
+        target_project=target_project,
+        **kwargs
+    )
+    
+    builder = FeatureBuilderCore()
+    return builder.generate_feature(spec)
+
+
+def quick_generate(description: str, target_dir: str = "E:\\Generated_Features") -> GenerationResult:
+    """
+    Quick feature generation mit minimalen Parametern.
+    
+    Args:
+        description: Was soll generiert werden
+        target_dir: Zielverzeichnis
+        
+    Returns:
+        GenerationResult
+        
+    Example:
+        >>> result = quick_generate("A simple file logger with rotation")
+        >>> if result.success:
+        ...     print(f"Generated to: {result.files_generated}")
+    """
+    import time
+    
+    # Feature name aus description ableiten
+    name = description.split('.')[0][:50]
+    
+    return generate_feature(
+        name=name,
+        description=description,
+        target_project=target_dir,
+        include_tests=True
+    )
+```
+
+```filepath
+E:\Building_Agent\ba_factory\template_manager.py
+```
+
+```python
+"""
+Template Manager - Verwaltet Feature Templates für BA Factory.
+"""
+
+from pathlib import Path
+from typing import Dict, List, Optional, Any
+import yaml
+import shutil
+import re
+
+
+class TemplateManager:
+    """Verwaltet und lädt Feature Templates."""
+    
+    def __init__(self, templates_dir: str = "E:\\Building_Agent\\templates"):
+        """
+        Initialize Template Manager.
+        
+        Args:
+            templates_dir: Verzeichnis mit Templates
+        """
+        self.templates_dir = Path(templates_dir)
+        self.templates: Dict[str, dict] = {}
+        self._ensure_templates_dir()
+        self._load_templates()
+    
+    def _ensure_templates_dir(self):
+        """Stellt sicher, dass Template-Verzeichnis existiert."""
+        if not self.templates_dir.exists():
+            self.templates_dir.mkdir(parents=True, exist_ok=True)
+            print(f"[TEMPLATE] Created templates directory: {self.templates_dir}")
+    
+    def _load_templates(self):
+        """Lädt alle verfügbaren Templates."""
+        if not self.templates_dir.exists():
+            return
+        
+        for template_dir in self.templates_dir.iterdir():
+            if template_dir.is_dir():
+                template_config = self._load_template_config(template_dir)
+                if template_config:
+                    self.templates[template_dir.name] = template_config
+                    print(f"[TEMPLATE] Loaded: {template_dir.name}")
+    
+    def _load_template_config(self, template_dir: Path) -> Optional[dict]:
+        """
+        Lädt Template Konfiguration.
+        
+        Args:
+            template_dir: Template Verzeichnis
+            
+        Returns:
+            Template Config oder None
+        """
+        config_file = template_dir / "template.yaml"
+        
+        if config_file.exists():
+            try:
+                with open(config_file, 'r', encoding='utf-8') as f:
+                    return yaml.safe_load(f)
+            except Exception as e:
+                print(f"[ERROR] Failed to load template config {config_file}: {e}")
+                return None
+        else:
+            # Fallback: Auto-generate config
+            return {
+                'name': template_dir.name,
+                'description': f"Template for {template_dir.name}",
+                'version': '1.0.0',
+                'variables': self._detect_template_variables(template_dir)
+            }
+    
+    def _detect_template_variables(self, template_dir: Path) -> List[str]:
+        """
+        Detektiert Template-Variablen automatisch.
+        
+        Args:
+            template_dir: Template Verzeichnis
+            
+        Returns:
+            Liste von Variablen-Namen
+        """
+        variables = set()
+        
+        for file_path in template_dir.rglob('*'):
+            if file_path.is_file():
+                try:
+                    content = file_path.read_text(encoding='utf-8')
+                    # Suche nach {{variable}} Pattern
+                    matches = re.findall(r'\{\{(\w+)\}\}', content)
+                    variables.update(matches)
+                except Exception:
+                    # Ignore binary files etc.
+                    pass
+        
+        return sorted(list(variables))
+    
+    def get_template(self, template_type: str) -> Optional[dict]:
+        """
+        Gibt Template zurück.
+        
+        Args:
+            template_type: Typ des Templates (z.B. "plugin", "microservice")
+            
+        Returns:
+            Template Config oder None
+        """
+        return self.templates.get(template_type)
+    
+    def list_templates(self) -> List[str]:
+        """
+        Listet alle verfügbaren Templates.
+        
+        Returns:
+            Liste von Template-Namen
+        """
+        return list(self.templates.keys())
+    
+    def create_from_template(
+        self, 
+        template_type: str,
+        target_path: str,
+        variables: Dict[str, str]
+    ) -> List[str]:
+        """
+        Erstellt Feature aus Template.
+        
+        Args:
+            template_type: Template Typ
+            target_path: Ziel-Pfad
+            variables: Template Variablen (z.B. {"name": "MyFeature"})
+            
+        Returns:
+            Liste erstellter Dateien
+            
+        Raises:
+            ValueError: Wenn Template nicht gefunden
+        """
+        template = self.get_template(template_type)
+        if not template:
+            raise ValueError(f"Template '{template_type}' not found")
+        
+        print(f"[TEMPLATE] Creating from template: {template_type}")
+        print(f"[TEMPLATE] Target: {target_path}")
+        print(f"[TEMPLATE] Variables: {variables}")
+        
+        template_dir = self.templates_dir / template_type
+        target = Path(target_path)
+        files_created = []
+        
+        # Alle Template-Dateien kopieren und Variablen ersetzen
+        for file_path in template_dir.rglob('*'):
+            if file_path.is_file() and file_path.name != 'template.yaml':
+                rel_path = file_path.relative_to(template_dir)
+                target_file = target / rel_path
+                
+                # Verzeichnis erstellen
+                target_file.parent.mkdir(parents=True, exist_ok=True)
+                
+                # Datei kopieren und Variablen ersetzen
+                try:
+                    content = file_path.read_text(encoding='utf-8')
+                    processed_content = self._process_template_variables(content, variables)
+                    
+                    target_file.write_text(processed_content, encoding='utf-8')
+                    files_created.append(str(target_file))
+                    print(f"[CREATED] {target_file}")
+                    
+                except Exception as e:
+                    print(f"[ERROR] Failed to process {file_path}: {e}")
+        
+        return files_created
+    
+    def _process_template_variables(self, content: str, variables: Dict[str, str]) -> str:
+        """
+        Ersetzt Template-Variablen im Content.
+        
+        Args:
+            content: Template Content
+            variables: Variablen-Dictionary
+            
+        Returns:
+            Prozessierter Content
+        """
+        processed = content
+        
+        for key, value in variables.items():
+            # Standard {{variable}} replacement
+            processed = processed.replace(f"{{{{{key}}}}}", value)
+            
+            # Auch {{VARIABLE}} (uppercase) replacement
+            processed = processed.replace(f"{{{{{key.upper()}}}}}", value.upper())
+            
+            # {{variable_lower}} replacement
+            processed = processed.replace(f"{{{{{key}_lower}}}}", value.lower())
+            
+            # {{variable_title}} replacement
+            processed = processed.replace(f"{{{{{key}_title}}}}", value.title())
+        
+        return processed
+    
+    def create_template(
+        self,
+        template_name: str,
+        source_path: str,
+        template_config: Optional[Dict[str, Any]] = None
+    ) -> str:
+        """
+        Erstellt neues Template aus bestehendem Code.
+        
+        Args:
+            template_name: Name des Templates
+            source_path: Quell-Pfad
+            template_config: Template Konfiguration
+            
+        Returns:
+            Pfad zum erstellten Template
+        """
+        template_dir = self.templates_dir / template_name
+        source = Path(source_path)
+        
+        if not source.exists():
+            raise FileNotFoundError(f"Source path not found: {source_path}")
+        
+        print(f"[TEMPLATE] Creating template: {template_name}")
+        print(f"[TEMPLATE] From source: {source_path}")
+        
+        # Source kopieren
+        if source.is_file():
+            template_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, template_dir / source.name)
+        else:
+            shutil.copytree(source, template_dir, dirs_exist_ok=True)
+        
+        # Template Config erstellen
+        if not template_config:
+            template_config = {
+                'name': template_name,
+                'description': f"Template created from {source.name}",
+                'version': '1.0.0',
+                'variables': self._detect_template_variables(template_dir)
+            }
+        
+        # template.yaml schreiben
+        config_file = template_dir / "template.yaml"
+        with open(config_file, 'w', encoding='utf-8') as f:
+            yaml.dump(template_config, f, default_flow_style=False)
+        
+        # Template in Registry laden
+        self.templates[template_name] = template_config
+        
+        print(f"[TEMPLATE] Created: {template_dir}")
+        return str(template_dir)
+    
+    def validate_template(self, template_type: str) -> Dict[str, Any]:
+        """
+        Validiert Template auf Vollständigkeit.
+        
+        Args:
+            template_type: Template Typ
+            
+        Returns:
+            Validierungs-Ergebnis
+        """
+        template = self.get_template(template_type)
+        if not template:
+            return {'valid': False, 'errors': [f'Template {template_type} not found']}
+        
+        template_dir = self.templates_dir / template_type
+        errors = []
+        warnings = []
+        
+        # Check: template.yaml exists
+        config_file = template_dir / "template.yaml"
+        if not config_file.exists():
+            errors.append("template.yaml missing")
+        
+        # Check: At least one template file exists
+        template_files = list(template_dir.rglob('*'))
+        template_files = [f for f in template_files if f.is_file() and f.name != 'template.yaml']
+        
+        if not template_files:
+            errors.append("No template files found")
+        
+        # Check: Variables are properly defined
+        variables = template.get('variables', [])
+        if not variables:
+            warnings.append("No template variables defined")
+        
+        # Check: All variables are used in files
+        used_variables = set()
+        for file_path in template_files:
+            try:
+                content = file_path.read_text(encoding='utf-8')
+                matches = re.findall(r'\{\{(\w+)\}\}', content)
+                used_variables.update(matches)
+            except Exception:
+                pass
+        
+        unused_vars = set(variables) - used_variables
+        if unused_vars:
+            warnings.append(f"Unused variables: {', '.join(unused_vars)}")
+        
+        undefined_vars = used_variables - set(variables)
+        if undefined_vars:
+            errors.append(f"Undefined variables: {', '.join(undefined_vars)}")
+        
+        return {
+            'valid': len(errors) == 0,
+            'errors': errors,
+            'warnings': warnings,
+            'files_count': len(template_files),
+            'variables': list(used_variables)
+        }
+
+
+def create_default_templates():
+    """
+    Erstellt Standard-Templates für BA Factory.
+    
+    Diese Funktion kann aufgerufen werden um die wichtigsten
+    Templates zu initialisieren.
+    """
+    manager = TemplateManager()
+    templates_dir = manager.templates_dir
+    
+    # Plugin Template
+    plugin_dir = templates_dir / "plugin_template"
+    plugin_dir.mkdir(parents=True, exist_ok=True)
+    
+    plugin_config = {
+        'name': 'plugin_template',
+        'description': 'Template for BA1.0 compatible plugins',
+        'version': '1.0.0',
+        'variables': ['plugin_name', 'author', 'description']
+    }
+    
+    # Plugin Template Files
+    plugin_init = plugin_dir / "__init__.py"
+    plugin_init.write_text('''"""
+{{description}}
+
+Plugin: {{plugin_name}}
+Author: {{author}}
+"""
+
+from .{{plugin_name}}_plugin import {{plugin_name}}Plugin
+
+__version__ = "1.0.0"
+__author__ = "{{author}}"
+
+def get_plugin():
+    """Returns the plugin instance."""
+    return {{plugin_name}}Plugin()
+''')
+    
+    plugin_main = plugin_dir / "{{plugin_name}}_plugin.py"
+    plugin_main.write_text('''"""
+{{plugin_name}} Plugin Implementation
+"""
+
+from typing import Dict, Any, Optional
+import logging
+
+logger = logging.getLogger(__name__)
+
+
+class {{plugin_name}}Plugin:
+    """{{description}}"""
+    
+    def __init__(self):
+        """Initialize {{plugin_name}} plugin."""
+        self.name = "{{plugin_name}}"
+        self.version = "1.0.0"
+        self.author = "{{author}}"
+        logger.info(f"Initialized {self.name} v{self.version}")
+    
+    def activate(self) -> bool:
+        """
+        Activate the plugin.
+        
+        Returns:
+            True if activation successful
+        """
+        try:
+            # Plugin activation logic here
+            logger.info(f"Activated plugin: {self.name}")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to activate {self.name}: {e}")
+            return False
+    
+    def deactivate(self) -> bool:
+        """
+        Deactivate the plugin.
+        
+        Returns:
+            True if deactivation successful
+        """
+        try:
+            # Plugin cleanup logic here
+            logger.info(f"Deactivated plugin: {self.name}")
+            return True
+        except Exception as e:
+            logger.error(f"Failed to deactivate {self.name}: {e}")
+            return False
+    
+    def get_info(self) -> Dict[str, Any]:
+        """
+        Get plugin information.
+        
+        Returns:
+            Plugin info dictionary
+        """
+        return {
+            'name': self.name,
+            'version': self.version,
+            'author': self.author,
+            'description': '{{description}}'
+        }
+''')
+    
+    # Plugin config
+    (plugin_dir / "template.yaml").write_text(yaml.dump(plugin_config, default_flow_style=False))
+    
+    print(f"[TEMPLATE] Created plugin_template in {plugin_dir}")
+    
+    # Microservice Template
+    micro_dir = templates_dir / "microservice_template"
+    micro_dir.mkdir(parents=True, exist_ok=True)
+    
+    micro_config = {
+        'name': 'microservice_template',
+        'description': 'Template for FastAPI microservices',
+        'version': '1.0.0',
+        'variables': ['service_name', 'port', 'author']
+    }
+    
+    micro_main = micro_dir / "{{service_name}}_service.py"
+    micro_main.write_text('''"""
+{{service_name}} Microservice
+
+A FastAPI-based microservice template.
+Author: {{author}}
+"""
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from typing import Dict, Any
+import uvicorn
+import logging
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+app = FastAPI(
+    title="{{service_name}} Service",
+    description="{{service_name}} microservice",
+    version="1.0.0"
+)
+
+
+class StatusResponse(BaseModel):
+    """Status response model."""
+    status: str
+    service: str
+    version: str
+
+
+@app.get("/")
+async def root():
+    """Root endpoint."""
+    return {"message": "{{service_name}} Service", "status": "running"}
+
+
+@app.get("/health")
+async def health_check() -> StatusResponse:
+    """Health check endpoint."""
+    return StatusResponse(
+        status="healthy",
+        service="{{service_name}}",
+        version="1.0.0"
+    )
+
+
+def start_service(host: str = "0.0.0.0", port: int = {{port}}):
+    """
+    Start the microservice.
+    
+    Args:
+        host: Host address
+        port: Port number
+    """
+    logger.info(f"Starting {{service_name}} service on {host}:{port}")
+    uvicorn.run(app, host=host, port=port)
+
+
+if __name__ == "__main__":
+    start_service()
+''')
+    
+    (micro_dir / "template.yaml").write_text(yaml.dump(micro_config, default_flow_style=False))
+    
+    print(f"[TEMPLATE] Created microservice_template in {micro_dir}")
+    
+    # Load templates
+    manager._load_templates()
+    
+    return manager
+
+
+if __name__ == "__main__":
+    # Create default templates when run directly
+    create_default_templates()
+```
+
+```filepath
+E:\Building_Agent\ba_factory\quality_gates.py
+```
+
+```python
+"""
+Quality Gates - Validierung für generierte Features.
+"""
+
+from typing import List, Dict, Any, Optional, Set
+import ast
+import subprocess
+from pathlib import Path
+import re
+import sys
+import importlib.util
+
+
+class QualityGates:
+    """Quality Gates für Feature-Validierung."""
+    
+    @staticmethod
+    def validate_python_syntax(file_path: str) -> Dict[str, Any]:
+        """
+        Validiert Python Syntax.
+        
+        Args:
+            file_path: Pfad zur Python-Datei
+            
+        Returns:
+            Dict mit Validierungsergebnis
+        """
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                source_code = f.read()
+            
+            # Parse AST
+            ast.parse(source_code)
+            
+            return {
+                'valid': True,
+                'file': file_path,
+                'errors': []
+            }
+            
+        except SyntaxError as e:
+            return {
+                'valid': False,
+                'file': file_path,
+                'errors': [f"Syntax error at line {e.lineno}: {e.msg}"]
+            }
+        except Exception as e:
+            return {
+                'valid': False,
+                'file': file_path,
+                'errors': [f"Error reading file: {str(e)}"]
+            }
+    
+    @staticmethod
+    def check_imports(file_path: str) -> Dict[str, Any]:
+        """
+        Prüft ob alle Imports verfügbar sind.
+        
+        Args:
+            file_path: Pfad zur Python-Datei
+            
+        Returns:
+            Dict mit Import-Status
+        """
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                source_code = f.read()
+            
+            tree = ast.parse(source_code)
+        except Exception as e:
+            return {
+                'valid': False,
+                'file': file_path,
+                'error': str(e),
+                'imports': {}
+            }
+        
+        imports = {}
+        
+        # Alle Imports sammeln
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    module_name = alias.name.split('.')[0]
+                    imports[module_name] = QualityGates._test_import(module_name)
+                    
+            elif isinstance(node, ast.ImportFrom):
+                if node.module:
+                    module_name = node.module.split('.')[0]
+                    imports[module_name] = QualityGates._test_import(module_name)
+        
+        all_valid = all(imports.values())
+        missing_imports = [name for name, valid in imports.items() if not valid]
+        
+        return {
+            'valid': all_valid,
+            'file': file_path,
+            'imports': imports,
+            'missing': missing_imports,
+            'total_imports': len(imports)
+        }
+    
+    @staticmethod
+    def _test_import(module_name: str) -> bool:
+        """
+        Testet ob ein Modul importiert werden kann.
+        
+        Args:
+            module_name: Name des Moduls
+            
+        Returns:
+            True wenn Import erfolgreich
+        """
+        try:
+            spec = importlib.util.find_spec(module_name)
+            return spec is not None
+        except (ImportError, ModuleNotFoundError, ValueError):
+            return False
+    
+    @staticmethod
+    def check_type_hints(file_path: str) -> Dict[str, Any]:
+        """
+        Prüft Type Hints Coverage.
+        
+        Args:
+            file_path: Pfad zur Python-Datei
+            
+        Returns:
+            Dict mit Type Hints Analyse
+        """
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                source_code = f.read()
+            
+            tree = ast.parse(source_code)
+        except Exception as e:
+            return {
+                'valid': False,
+                'file': file_path,
+                'error': str(e)
+            }
+        
+        functions = []
+        methods = []
+        
+        # Alle Funktionen und Methoden sammeln
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef):
+                func_info = {
+                    'name': node.name,
+                    'line': node.lineno,
+                    'has_return_hint': node.returns is not None,
+                    'args_with_hints': 0,
+                    'total_args': 0
+                }
+                
+                # Arguments prüfen
+                for arg in node.args.args:
+                    func_info['total_args'] += 1
+                    if arg.annotation is not None:
+                        func_info['args_with_hints'] += 1
+                
+                # Skip self parameter for methods
+                if func_info['total_args'] > 0 and node.args.args[0].arg == 'self':
+                    func_info['total_args'] -= 1
+                    if node.args.args[0].annotation is not None:
+                        func_info['args_with_hints'] -= 1
+                    methods.append(func_info)
+                else:
+                    functions.append(func_info)
+        
+        all_funcs = functions + methods
+        
+        # Coverage berechnen
+        total_functions = len(all_funcs)
+        functions_with_return_hints = sum(1 for f in all_funcs if f['has_return_hint'])
+        
+        total_args = sum(f['total_args'] for f in all_funcs)
+        args_with_hints = sum(f['args_with_hints'] for f in all_funcs)
+        
+        return_coverage = (functions_with_return_hints / total_functions * 100) if total_functions > 0 else 100
+        args_coverage = (args_with_hints / total_args * 100) if total_args > 0 else 100
+        
+        return {
+            'valid': return_coverage > 80 and args_coverage > 80,
+            'file': file_path,
+            'return_coverage': return_coverage,
+            'args_coverage': args_coverage,
+            'total_functions': total_functions,
+            'functions_with_return_hints': functions_with_return_hints,
+            'total_args': total_args,
+            'args_with_hints': args_with_hints,
+            'functions': all_funcs
+        }
+    
+    @staticmethod
+    def check_docstrings(file_path: str) -> Dict[str, Any]:
+        """
+        Prüft Docstring Coverage.
+        
+        Args:
+            file_path: Pfad zur Python-Datei
+            
+        Returns:
+            Dict mit Docstring Analyse
+        """
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                source_code = f.read()
+            
+            tree = ast.parse(source_code)
+        except Exception as e:
+            return {
+                'valid': False,
+                'file': file_path,
+                'error': str(e)
+            }
+        
+        functions_and_methods = []
+        classes = []
+        
+        # Alle Funktionen, Methoden und Klassen sammeln
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef):
+                has_docstring = (
+                    len(node.body) > 0 and
+                    isinstance(node.body[0], ast.Expr) and
+                    isinstance(node.body[0].value, ast.Constant) and
+                    isinstance(node.body[0].value.value, str)
+                )
+                
+                functions_and_methods.append({
+                    'name': node.name,
+                    'line': node.lineno,
+                    'has_docstring': has_docstring,
+                    'is_private': node.name.startswith('_')
+                })
+                
+            elif isinstance(node, ast.ClassDef):
+                has_docstring = (
+                    len(node.body) > 0 and
+                    isinstance(node.body[0], ast.Expr) and
+                    isinstance(node.body[0].value, ast.Constant) and
+                    isinstance(node.body[0].value.value, str)
+                )
+                
+                classes.append({
+                    'name': node.name,
+                    'line': node.lineno,
+                    'has_docstring': has_docstring
+                })
+        
+        # Coverage berechnen (private Funktionen weniger wichtig)
+        public_functions = [f for f in functions_and_methods if not f['is_private']]
+        public_with_docs = [f for f in public_functions if f['has_docstring']]
+        classes_with_docs = [c for c in classes if c['has_docstring']]
+        
+        func_coverage = (len(public_with_docs) / len(public_functions) * 100) if public_functions else 100
+        class_coverage = (len(classes_with_docs) / len(classes) * 100) if classes else 100
+        
+        overall_coverage = (func_coverage + class_coverage) / 2 if classes else func_coverage
+        
+        return {
+            'valid': overall_coverage > 70,
+            'file': file_path,
+            'function_coverage': func_coverage,
+            'class_coverage': class_coverage,
+            'overall_coverage': overall_coverage,
+            'total_functions': len(public_functions),
+            'functions_with_docs': len(public_with_docs),
+            'total_classes': len(classes),
+            'classes_with_docs': len(classes_with_docs),
+            'missing_docs': {
+                'functions': [f['name'] for f in public_functions if not f['has_docstring']],
+                'classes': [c['name'] for c in classes if not c['has_docstring']]
+            }
+        }
+    
+    @staticmethod
+    def run_tests(test_files: List[str]) -> Dict[str, Any]:
+        """
+        Führt Tests aus.
+        
+        Args:
+            test_files: Liste von Test-Dateien
+            
+        Returns:
+            Dict mit Test-Ergebnissen
+        """
+        if not test_files:
+            return {
+                'valid': True,
+                'message': 'No test files to run',
+                'results': {}
+            }
+        
+        results = {}
+        all_passed = True
+        
+        for test_file in test_files:
+            try:
+                # pytest ausführen
+                result = subprocess.run(
+                    [sys.executable, '-m', 'pytest', test_file, '-v', '--tb=short'],
+                    capture_output=True,
+                    text=True,
+                    cwd=Path(test_file).parent
+                )
+                
+                passed = result.returncode == 0
+                all_passed = all_passed and passed
+                
+                results[test_file] = {
+                    'passed': passed,
+                    'returncode': result.returncode,
+                    'stdout': result.stdout,
+                    'stderr': result.stderr
+                }
+                
+            except Exception as e:
+                all_passed = False
+                results[test_file] = {
+                    'passed': False,
+                    'error': str(e)
+                }
+        
+        return {
+            'valid': all_passed,
+            'total_files': len(test_files),
+            'passed_files': sum(1 for r in results.values() if r.get('passed', False)),
+            'results': results
+        }
+    
+    @staticmethod
+    def check_error_handling(file_path: str) -> Dict[str, Any]:
+        """
+        Prüft Error Handling Coverage.
+        
+        Args:
+            file_path: Pfad zur Python-Datei
+            
+        Returns:
+            Dict mit Error Handling Analyse
+        """
+        try:
+            with open(file_path, 'r', encoding='utf-8') as f:
+                source_code = f.read()
+            
+            tree = ast.parse(source_code)
+        except Exception as e:
+            return {
+                'valid': False,
+                'file': file_path,
+                'error': str(e)
+            }
+        
+        functions = []
+        try_blocks = 0
+        
+        # Funktionen und Try-Blocks sammeln
+        for node in ast.walk(tree):
+            if isinstance(node, ast.FunctionDef):
+                has_try_block = any(isinstance(child, ast.Try) for child in ast.walk(node))
+                functions.append({
+                    'name': node.name,
+                    'line': node.lineno,
+                    'has_error_handling': has_try_block,
+                    'is_private': node.name.startswith('_')
+                })
+                
+            elif isinstance(node, ast.Try):
+                try_blocks += 1
+        
+        # Coverage berechnen (nur public functions)
+        public_functions = [f for f in functions if not f['is_private']]
+        functions_with_error_handling = [f for f in public_functions if f['has_error_handling']]
+        
+        coverage = (len(functions_with_error_handling) / len(public_functions) * 100) if public_functions else 100
+        
+        return {
+            'valid': coverage > 60,  # 60% threshold für error handling
+            'file': file_path,
+            'coverage': coverage,
+            'total_functions': len(public_functions),
+            'functions_with_error_handling': len(functions_with_error_handling),
+            'total_try_blocks': try_blocks,
+            'missing_error_handling': [f['name'] for f in public_functions if not f['has_error_handling']]
+        }
+    
+    @staticmethod
+    def validate_feature(feature_path: str) -> Dict[str, Any]:
+        """
+        Vollständige Feature-Validierung.
+        
+        Args:
+            feature_path: Pfad zum Feature
+            
+        Returns:
+            Dict mit Validierungs-Ergebnissen
+        """
+        feature_dir = Path(feature_path)
+        
+        if not feature_dir.exists():
+            return {
+                'valid': False,
+                'error': f'Feature path does not exist: {feature_path}',
+                'details': {}
+            }
+        
+        results = {
+            'syntax_valid': True,
+            'imports_ok': True,
+            'tests_passed': True,
+            'type_hints_ok': True,
+            'docstrings_ok': True,
+            'error_handling_ok': True,
+            'overall_valid': False,
+            'details': {},
+            'summary': {}
+        }
+        
+        # Alle Python Files sammeln
+        python_files = list(feature_dir.rglob('*.py'))
+        test_files = [str(f) for f in python_files if 'test_' in f.name]
+        code_files = [str(f) for f in python_files if 'test_' not in f.name]
+        
+        print(f"[VALIDATION] Validating {len(python_files)} Python files in {feature_path}")
+        
+        # Code Files validieren
+        for py_file in code_files:
+            file_str = str(py_file)
+            file_name = Path(py_file).name
+            
+            # Syntax Check
+            syntax_result = QualityGates.validate_python_syntax(file_str)
+            if not syntax_result['valid']:
+                results['syntax_valid'] = False
+                results['details'][f'{file_name}_syntax'] = syntax_result
+            
+            # Imports Check
+            imports_result = QualityGates.check_imports(file_str)
+            if not imports_result['valid']:
+                results['imports_ok'] = False
+                results['details'][f'{file_name}_imports'] = imports_result
+            
+            # Type Hints Check
+            type_hints_result = QualityGates.check_type_hints(file_str)
+            if not type_hints_result['valid']:
+                results['type_hints_ok'] = False
+                results['details'][f'{file_name}_type_hints'] = type_hints_result
+            
+            # Docstrings Check
+            docstrings_result = QualityGates.check_docstrings(file_str)
+            if not docstrings_result['valid']:
+                results['docstrings_ok'] = False
+                results['details'][f'{file_name}_docstrings'] = docstrings_result
+            
+            # Error Handling Check
+            error_handling_result = QualityGates.check_error_handling(file_str)
+            if not error_handling_result['valid']:
+                results['error_handling_ok'] = False
+                results['details'][f'{file_name}_error_handling'] = error_handling_result
+        
+        # Tests ausführen
+        if test_files:
+            test_result = QualityGates.run_tests(test_files)
+            if not test_result['valid']:
+                results['tests_passed'] = False
+                results['details']['tests'] = test_result
+        
+        # Overall validation
+        results['overall_valid'] = all([
+            results['syntax_valid'],
+            results['imports_ok'],
+            results['tests_passed']
+            # Type hints, docstrings und error handling sind warnings, nicht critical
+        ])
+        
+        # Summary erstellen
+        results['summary'] = {
+            'total_files': len(python_files),
+            'code_files': len(code_files),
+            'test_files': len(test_files),
+            'critical_issues': not results['overall_valid'],
+            'warnings': not all([
+                results['type_hints_ok'],
+                results['docstrings_ok'],
+                results['error_handling_ok']
+            ])
+        }
+        
+        return results
+    
+    @staticmethod
+    def generate_quality_report(validation_result: Dict[str, Any]) -> str:
+        """
+        Generiert Quality Report aus Validierungsergebnis.
+        
+        Args:
+            validation_result: Ergebnis von validate_feature()
+            
+        Returns:
+            Formatierter Quality Report
+        """
+        report = []
+        report.append("=" * 70)
+        report.append("QUALITY GATES REPORT")
+        report.append("=" * 70)
+        
+        if 'error' in validation_result:
+            report.append(f"ERROR: {validation_result['error']}")
+            return "\n".join(report)
+        
+        summary = validation_result.get('summary', {})
+        report.append(f"Total Files: {summary.get('total_files', 0)}")
+        report.append(f"Code Files: {summary.get('code_files', 0)}")
+        report.append(f"Test Files: {summary.get('test_files', 0)}")
+        report.append("")
+        
+        # Status indicators
+        def status_icon(is_ok: bool) -> str:
+            return "✅" if is_ok else "❌"
+        
+        report.append("VALIDATION RESULTS:")
+        report.append(f"{status_icon(validation_result['syntax_valid'])} Syntax Valid")
+        report.append(f"{status_icon(validation_result['imports_ok'])} Imports OK")
+        report.append(f"{status_icon(validation_result['tests_passed'])} Tests Passed")
+        report.append(f"{'⚠️' if not validation_result['type_hints_ok'] else '✅'} Type Hints (Warning)")
+        report.append(f"{'⚠️' if not validation_result['docstrings_ok'] else '✅'} Docstrings (Warning)")
+        report.append(f"{'⚠️' if not validation_result['error_handling_ok'] else '✅'} Error Handling (Warning)")
+        report.append("")
+        
+        # Overall result
+        overall_status = "PASSED" if validation_result['overall_valid'] else "FAILED"
+        report.append(f"OVERALL: {overall_status}")
+        
+        if summary.get('warnings', False):
+            report.append("NOTE: Some warnings detected (not critical)")
+        
+        # Details für Fehler
+        if not validation_result['overall_valid']:
+            report.append("\nDETAILS:")
+            report.append("-" * 50)
+            
+            for key, details in validation_result.get('details', {}).items():
+                if not details.get('valid', True):
+                    report.append(f"\n{key.upper()}:")
+                    if 'errors' in details:
+                        for error in details['errors']:
+                            report.append(f"  - {error}")
+                    elif 'missing' in details:
+                        for missing in details['missing']:
+                            report.append(f"  - Missing: {missing}")
+        
+        report.append("=" * 70)
+        
+        return "\n".join(report)
+```
+
+```filepath
+E:\Building_Agent\ba_factory\blueprint_manager.py
+```
+
+```python
+"""
+Blueprint Manager - Verwaltet Blueprints und Templates für neue KI-Systeme.
+"""
+
+from pathlib import Path
+from typing import Dict, List, Optional, Any
+import shutil
+import yaml
+import json
+from datetime import datetime
+
+
+class BlueprintManager:
+    """Verwaltet Blueprints und erstellt neue Projekte."""
+    
+    def __init__(self, blueprints_dir: str = "E:\\Building_Agent\\blueprints"):
+        """
+        Initialize Blueprint Manager.
+        
+        Args:
+            blueprints_dir: Verzeichnis mit Blueprints
+        """
+        self.blueprints_dir = Path(blueprints_dir)
+        self.templates_dir = self.blueprints_dir / "templates"
+        self._ensure_directories()
+    
+    def _ensure_directories(self):
+        """Stellt sicher, dass Blueprint-Verzeichnisse existieren."""
+        self.blueprints_dir.mkdir(parents=True, exist_ok=True)
+        self.templates_dir.mkdir(parents=True, exist_ok=True)
+        
+        # Standard Templates erstellen wenn nicht vorhanden
+        if not list(self.templates_dir.iterdir()):
+            self._create_default_blueprints()
+    
+    def create_project_from_blueprint(
+        self,
+        project_name: str,
+        target_path: str,
+        blueprint: str = "new_ki_project",
+        components: Optional[List[str]] = None,
+        config_overrides: Optional[Dict[str, Any]] = None
+    ) -> Dict[str, Any]:
+        """
+        Erstellt neues Projekt aus Blueprint.
+        
+        Args:
+            project_name: Name des Projekts
+            target_path: Ziel-Pfad
+            blueprint: Blueprint Name
+            components: Komponenten die inkludiert werden sollen
+            config_overrides: Konfiguration die überschrieben werden soll
+            
+        Returns:
+            Dict mit Projekt-Info
+            
+        Raises:
+            ValueError: Wenn Blueprint nicht gefunden
+        """
+        print(f"\n[BLUEPRINT] Creating project: {project_name}")
+        print(f"[BLUEPRINT] Blueprint: {blueprint}")
+        
+        target = Path(target_path) / project_name
+        template = self.templates_dir / blueprint
+        
+        if not template.exists():
+            available = self.list_blueprints()
+            raise ValueError(f"Blueprint '{blueprint}' not found. Available: {available}")
+        
+        # Template kopieren
+        if target.exists():
+            print(f"[WARNING] Target directory exists: {target}")
+            response = input("Continue? (y/N): ")
+            if response.lower() != 'y':
+                return {'success': False, 'message': 'Cancelled by user'}
+        
+        try:
+            shutil.copytree(template, target, dirs_exist_ok=True)
+            print(f"[CREATED] {target}")
+            
+            # Template Variablen ersetzen
+            self._process_template_variables(target, {
+                'project_name': project_name,
+                'PROJECT_NAME': project_name.upper(),
+                'project_name_lower': project_name.lower(),
+                'project_name_title': project_name.title(),
+                'creation_date': datetime.now().strftime('%Y-%m-%d'),
+                'creation_datetime': datetime.now().isoformat()
+            })
+            
+            # Komponenten hinzufügen wenn specified
+            if components:
+                self._add_components_to_project(target, components)
+            
+            # Project Config erstellen
+            config = self._create_project_config(
+                project_name, blueprint, components, config_overrides
+            )
+            
+            # config.yaml schreiben
+            config_file = target / "config" / "project.yaml"
+            config_file.parent.mkdir(parents=True, exist_ok=True)
+            with open(config_file, 'w', encoding='utf-8') as f:
+                yaml.dump(config, f, default_flow_style=False)
+            
+            print(f"[CONFIG] Created {config_file}")
+            
+            # README aktualisieren
+            self._update_project_readme(target, config)
+            
+            return {
+                'success': True,
+                'project_name': project_name,
+                'project_path': str(target),
+                'blueprint': blueprint,
+                'components': components or [],
+                'config': config
+            }
+            
+        except Exception as e:
+            print(f"[ERROR] Failed to create project: {e}")
+            return {
+                'success': False,
+                'error': str(e),
+                'project_name': project_name
+            }
+    
+    def _process_template_variables(self, project_path: Path, variables: Dict[str, str]):
+        """
+        Ersetzt Template-Variablen in allen Dateien.
+        
+        Args:
+            project_path: Projekt-Pfad
+            variables: Variablen-Dictionary
+        """
+        print("[BLUEPRINT] Processing template variables...")
+        
+        for file_path in project_path.rglob('*'):
+            if file_path.is_file() and file_path.suffix in ['.py', '.yaml', '.yml', '.md', '.txt']:
+                try:
+                    content = file_path.read_text(encoding='utf-8')
+                    
+                    # Variablen ersetzen
+                    for key, value in variables.items():
+                        content = content.replace(f'{{{{{key}}}}}', value)
+                    
+                    file_path.write_text(content, encoding='utf-8')
+                    
+                except Exception as e:
+                    print(f"[WARNING] Could not process {file_path}: {e}")
+    
+    def _add_components_to_project(self, project_path: Path, components: List[str]):
+        """
+        Fügt BA-Komponenten zum Projekt hinzu.
+        
+        Args:
+            project_path: Projekt-Pfad
+            components: Liste von Komponenten
+        """
+        print(f"[BLUEPRINT] Adding components: {', '.join(components)}")
+        
+        try:
+            from ba_components.component_exporter import ComponentExporter
+            
+            exporter = ComponentExporter()
+            
+            for component in components:
+                try:
+                    files = exporter.export_component(
+                        component,
+                        str(project_path),
+                        include_tests=True,
+                        include_dependencies=True
+                    )
+                    print(f"[COMPONENT] Added {component}: {len(files)} files")
+                    
+                except Exception as e:
+                    print(f"[ERROR] Failed to add component {component}: {e}")
+                    
+        except ImportError:
+            print("[WARNING] ComponentExporter not available, skipping components")
+    
+    def _create_project_config(
+        self,
+        project_name: str,
+        blueprint: str,
+        components: Optional[List[str]],
+        overrides: Optional[Dict[str, Any]]
+    ) -> Dict[str, Any]:
+        """
+        Erstellt Projekt-Konfiguration.
+        
+        Args:
+            project_name: Projekt Name
+            blueprint: Blueprint Name
+            components: Komponenten
+            overrides: Konfig-Overrides
+            
+        Returns:
+            Config Dictionary
+        """
+        config = {
+            'project': {
+                'name': project_name,
+                'blueprint': blueprint,
+                'created': datetime.now().isoformat(),
+                'version': '1.0.0'
+            },
+            'components': components or [],
+            'settings': {
+                'debug': True,
+                'log_level': 'INFO',
+                'api_port': 8000
+            },
+            'features': {
+                'hot_reload': True,
+                'auto_test': True,
+                'quality_gates': True
+            }
+        }
+        
+        # Overrides anwenden
+        if overrides:
+            self._deep_merge_dict(config, overrides)
+        
+        return config
+    
+    def _deep_merge_dict(self, base: Dict, updates: Dict):
+        """
+        Tiefes Merge zweier Dictionaries.
+        
+        Args:
+            base: Basis Dictionary (wird modifiziert)
+            updates: Updates Dictionary
+        """
+        for key, value in updates.items():
+            if key in base and isinstance(base[key], dict) and isinstance(value, dict):
+                self._deep_merge_dict(base[key], value)
+            else:
+                base[key] = value
+    
+    def _update_project_readme(self, project_path: Path, config: Dict[str, Any]):
+        """
+        Aktualisiert das Projekt README.
+        
+        Args:
+            project_path: Projekt-Pfad
+            config: Projekt Config
+        """
+        readme_path = project_path / "README.md"
+        
+        if readme_path.exists():
+            # Bestehende README aktualisieren
+            content = readme_path.read_text(encoding='utf-8')
+            
+            # Project info einfügen
+            project_info = f"""
+## Project Information
+
+- **Name**: {config['project']['name']}
+- **Blueprint**: {config['project']['blueprint']}
+- **Created**: {config['project']['created'][:10]}
+- **Components**: {', '.join(config['components']) if config['components'] else 'None'}
+
+"""
+            
+            # Nach dem ersten Header einfügen
+            lines = content.split('\n')
+            if len(lines) > 1:
+                lines.insert(2, project_info)
+                readme_path.write_text('\n'.join(lines), encoding='utf-8')
+    
+    def list_blueprints(self) -> List[str]:
+        """
+        Listet verfügbare Blueprints.
+        
+        Returns:
+            Liste von Blueprint-Namen
+        """
+        if not self.templates_dir.exists():
+            return []
+        
+        blueprints = []
+        for item in self.templates_dir.iterdir():
+            if item.is_dir():
+                blueprints.append(item.name)
+        
+        return sorted(blueprints)
+    
+    def get_blueprint_info(self, blueprint: str) -> Optional[Dict[str, Any]]:
+        """
+        Gibt Blueprint-Info zurück.
+        
+        Args:
+            blueprint: Blueprint Name
+            
+        Returns:
+            Blueprint Info oder None
+        """
+        template_dir = self.templates_dir / blueprint
+        
+        if not template_dir.exists():
+            return None
+        
+        info = {
+            'name':

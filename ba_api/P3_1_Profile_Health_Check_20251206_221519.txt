@@ -1,0 +1,31 @@
+Profile for Health_Check (/api/health)
+Status: 200
+================================================================================
+         2428 function calls (2422 primitive calls) in 2.057 seconds
+
+   Ordered by: cumulative time
+   List reduced from 420 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.053    2.053 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\requests\api.py:62(get)
+        1    0.000    0.000    2.053    2.053 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\requests\api.py:14(request)
+        1    0.000    0.000    2.052    2.052 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py:500(request)
+        1    0.000    0.000    2.051    2.051 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\requests\sessions.py:673(send)
+        1    0.000    0.000    2.051    2.051 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\requests\adapters.py:590(send)
+        1    0.000    0.000    2.050    2.050 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py:592(urlopen)
+        1    0.000    0.000    2.050    2.050 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\urllib3\connectionpool.py:377(_make_request)
+        1    0.000    0.000    2.048    2.048 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py:418(request)
+        1    0.000    0.000    2.048    2.048 C:\Python314\Lib\http\client.py:1322(endheaders)
+        1    0.000    0.000    2.048    2.048 C:\Python314\Lib\http\client.py:1084(_send_output)
+        1    0.000    0.000    2.048    2.048 C:\Python314\Lib\http\client.py:1029(send)
+        1    0.000    0.000    2.048    2.048 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py:324(connect)
+        1    0.000    0.000    2.048    2.048 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py:192(_new_conn)
+        1    0.000    0.000    2.048    2.048 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\urllib3\util\connection.py:27(create_connection)
+        2    2.047    1.023    2.047    1.023 {method 'connect' of '_socket.socket' objects}
+        1    0.004    0.004    0.004    0.004 {method 'disable' of '_lsprof.Profiler' objects}
+        1    0.000    0.000    0.002    0.002 C:\Users\richa\AppData\Roaming\Python\Python314\site-packages\urllib3\connection.py:534(getresponse)
+        1    0.000    0.000    0.002    0.002 C:\Python314\Lib\http\client.py:1386(getresponse)
+        1    0.000    0.000    0.002    0.002 C:\Python314\Lib\http\client.py:324(begin)
+        1    0.000    0.000    0.001    0.001 C:\Python314\Lib\http\client.py:291(_read_status)
+
+

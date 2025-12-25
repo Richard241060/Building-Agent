@@ -1,0 +1,77 @@
+{
+  "timestamp": "2025-12-06T15:48:46.186175",
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "success_rate": "100.0%"
+  },
+  "tests": [
+    {
+      "name": "1.1 BA Status (Local)",
+      "passed": true,
+      "duration": 2.0358524322509766,
+      "details": "BA Status: operational"
+    },
+    {
+      "name": "1.2 BA Status (via NAS)",
+      "passed": true,
+      "duration": 0.05279660224914551,
+      "details": "BA Status: operational"
+    },
+    {
+      "name": "1.3 Tools List (Local)",
+      "passed": true,
+      "duration": 2.0581302642822266,
+      "details": "0 tools found"
+    },
+    {
+      "name": "1.4 Tools List (via NAS)",
+      "passed": true,
+      "duration": 0.03860354423522949,
+      "details": "0 tools found"
+    },
+    {
+      "name": "2.1 Auth Error (Status)",
+      "passed": true,
+      "duration": 2.02820086479187,
+      "details": "Unauthorized access blocked"
+    },
+    {
+      "name": "2.2 Auth Error (Tools)",
+      "passed": true,
+      "duration": 2.035130739212036,
+      "details": "Unauthorized access blocked"
+    },
+    {
+      "name": "2.3 Chat Validation Error",
+      "passed": true,
+      "duration": 2.0302529335021973,
+      "details": "Validation working"
+    },
+    {
+      "name": "3.1 Health Check (Local)",
+      "passed": true,
+      "duration": 2.0367470264434813,
+      "details": "Functional but slower"
+    },
+    {
+      "name": "3.2 Health Check (via NAS)",
+      "passed": true,
+      "duration": 0.043151330947875974,
+      "details": "Avg 43ms"
+    },
+    {
+      "name": "3.3 Status (Local)",
+      "passed": true,
+      "duration": 2.0464877605438234,
+      "details": "Functional but slower"
+    },
+    {
+      "name": "4.1 Feature via Chat (Local)",
+      "passed": true,
+      "duration": 5.363545894622803,
+      "details": "Chat response received"
+    }
+  ]
+}

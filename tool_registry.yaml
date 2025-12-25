@@ -1,0 +1,208 @@
+# Tool Registry - Available Tools and Capabilities
+
+# Windows-MCP Tools (51 total from Windows-MCP server)
+windows_mcp:
+  # File Operations
+  - id: "filesystem:create_file"
+    name: "Create File"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - create_files
+      - write_text
+    parameters:
+      - path
+      - content
+    metadata:
+      speed: fast
+      complexity: simple
+      provider: windows-mcp
+  
+  - id: "filesystem:edit_file"
+    name: "Edit File"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - edit_files
+      - modify_text
+    parameters:
+      - path
+      - edits
+    metadata:
+      speed: fast
+      complexity: simple
+      provider: windows-mcp
+  
+  - id: "filesystem:read_file"
+    name: "Read File"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - read_files
+      - view_text
+    parameters:
+      - path
+    metadata:
+      speed: very_fast
+      complexity: simple
+      provider: windows-mcp
+  
+  - id: "filesystem:list_directory"
+    name: "List Directory"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - list_files
+      - browse_filesystem
+    parameters:
+      - path
+    metadata:
+      speed: fast
+      complexity: simple
+      provider: windows-mcp
+  
+  # System Operations
+  - id: "Windows-MCP:Powershell-Tool"
+    name: "PowerShell"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - execute_scripts
+      - system_operations
+      - create_files
+      - advanced_automation
+    parameters:
+      - command
+    metadata:
+      speed: medium
+      complexity: complex
+      provider: windows-mcp
+  
+  - id: "Windows-MCP:App-Tool"
+    name: "App Control"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - launch_apps
+      - manage_windows
+      - ui_automation
+    parameters:
+      - mode
+      - name
+    metadata:
+      speed: medium
+      complexity: medium
+      provider: windows-mcp
+  
+  # UI Interaction
+  - id: "Windows-MCP:Click-Tool"
+    name: "Click"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - ui_interaction
+      - mouse_control
+    parameters:
+      - loc
+      - button
+    metadata:
+      speed: fast
+      complexity: simple
+      provider: windows-mcp
+  
+  - id: "Windows-MCP:Type-Tool"
+    name: "Type"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - ui_interaction
+      - keyboard_input
+      - fill_forms
+    parameters:
+      - loc
+      - text
+    metadata:
+      speed: fast
+      complexity: simple
+      provider: windows-mcp
+  
+  - id: "Windows-MCP:Scrape-Tool"
+    name: "Web Scrape"
+    type: "windows_mcp"  # ADDED
+    capabilities:
+      - web_scraping
+      - fetch_content
+      - parse_html
+    parameters:
+      - url
+    metadata:
+      speed: medium
+      complexity: simple
+      provider: windows-mcp
+
+# Search Tools
+search_tools:
+  - id: "web_search_brave"
+    name: "Web Search (Brave)"
+    type: "brave"
+    capabilities:
+      - search_web
+      - find_information
+      - current_info
+    parameters:
+      - query
+    metadata:
+      speed: fast
+      complexity: simple
+      provider: brave
+      cost: 0.000  # Free tier: 2000 requests/month
+      preferred: true  # PRIMARY web search tool
+
+# Claude Tools (via API) - FALLBACK
+claude_tools:
+  - id: "web_search"
+    name: "Web Search (Claude)"
+    type: "claude"
+    capabilities:
+      - search_web
+      - find_information
+    parameters:
+      - query
+    metadata:
+      speed: fast
+      complexity: simple
+      provider: claude
+      cost: 0.005
+      note: "Fallback if Brave fails"
+  
+  - id: "web_fetch"
+    name: "Web Fetch"
+    type: "claude"  # ADDED
+    capabilities:
+      - fetch_urls
+      - download_content
+    parameters:
+      - url
+    metadata:
+      speed: medium
+      complexity: simple
+      provider: claude
+      cost: 0.003
+
+# Tool Selection Patterns (for caching)
+common_patterns:
+  create_file:
+    patterns: ["create file", "make file", "new file", "write file"]
+    preferred_tool: "filesystem:create_file"
+    
+  edit_file:
+    patterns: ["edit file", "modify file", "change file", "update file"]
+    preferred_tool: "filesystem:edit_file"
+    
+  read_file:
+    patterns: ["read file", "show file", "display file", "view file"]
+    preferred_tool: "filesystem:read_file"
+    
+  web_search:
+    patterns: ["search", "google", "find online", "look up", "search for", "search online"]
+    preferred_tool: "web_search_brave"
+    
+  list_directory:
+    patterns: ["list directory", "show files", "ls", "dir", "list files in", "zeige", "liste", "ordner", "verzeichnis", "dateien", "inhalt"]
+    preferred_tool: "filesystem:list_directory"
+    
+  system_command:
+    patterns: ["run command", "execute", "powershell"]
+    preferred_tool: "Windows-MCP:Powershell-Tool"

@@ -1,0 +1,673 @@
+═══════════════════════════════════════════════════════════════════
+FEATURE BUILDER V3 - PROFESSIONAL MCP SERVER PROMPT
+═══════════════════════════════════════════════════════════════════
+
+Feature Name: claude-chat-history-mcp
+Feature Type: MCP Server (Model Context Protocol)
+Target Platform: Windows 11, Python 3.13
+Integration: BA1.0, Claude Desktop, POE (future)
+
+═══════════════════════════════════════════════════════════════════
+EXECUTIVE SUMMARY
+═══════════════════════════════════════════════════════════════════
+
+Create a production-ready MCP (Model Context Protocol) Server that:
+
+Syncs ALL Claude Web chat history from claude.ai automatically
+Provides semantic search capabilities over complete chat archive
+Enables BA and other MCP clients to access historical conversations
+Runs as Windows service with scheduled background sync
+Implements proper security, rate limiting, and error recovery
+BUSINESS VALUE:
+
+Eliminates manual chat export (saves hours/week)
+BA becomes "self-service documentation system"
+Knowledge persists across sessions
+Foundation for POE's memory architecture
+TECHNICAL APPROACH:
+
+Playwright-based web scraping (claude.ai)
+FAISS vector store for semantic search
+SQLite for metadata and state management
+FastMCP for MCP protocol implementation
+APScheduler for background sync daemon
+═══════════════════════════════════════════════════════════════════
+ARCHITECTURE OVERVIEW
+═══════════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────────┐
+│ claude-chat-history-mcp │
+│ (Windows Service) │
+│ │
+│ ┌────────────────┐ ┌────────────────┐ ┌──────────────┐ │
+│ │ Web Scraper │→ │ Storage Layer │→ │ MCP Server │ │
+│ │ (Playwright) │ │ SQLite + FAISS │ │ (FastMCP) │ │
+│ └────────────────┘ └────────────────┘ └──────────────┘ │
+│ ↓ ↓ ↓ │
+│ claude.ai E:\chat_archive\ Port 3000 │
+└─────────────────────────────────────────────────────────────────┘
+↓
+┌───────────────┴───────────────┐
+↓ ↓
+[BA via MCP Client] [Claude Desktop]
+↓ ↓
+"Search our chat history" "What did we discuss?"
+
+═══════════════════════════════════════════════════════════════════
+COMPONENT SPECIFICATIONS
+═══════════════════════════════════════════════════════════════════
+
+WEB SCRAPER (src/scraper/)
+─────────────────────────────
+File: scraper.py
+Purpose: Extract chat data from claude.ai using Playwright
+
+Class: ClaudeWebScraper
+Methods:
+
+init(session_cookie: str, storage_path: Path)
+authenticate() -> bool
+get_chat_list(limit: int = None) -> List[ChatMetadata]
+fetch_chat_content(chat_id: str) -> ChatContent
+sync_all_chats(incremental: bool = True) -> SyncResult
+sync_new_chats_since(last_sync: datetime) -> SyncResult
+Key Features:
+
+Session cookie authentication (no password storage)
+Incremental sync (only new/updated chats)
+Rate limiting (max 10 requests/minute to avoid blocking)
+Retry logic with exponential backoff
+Error recovery (save partial results)
+Progress tracking (for UI display)
+Implementation Details:
+
+Use Playwright async API for efficiency
+Parse chat list from https://claude.ai/chats
+Extract chat content from individual chat URLs
+Handle pagination (claude.ai uses infinite scroll)
+Detect chat updates via timestamp comparison
+Store raw HTML + parsed markdown for flexibility
+Error Handling:
+
+Network errors → Retry 3x with backoff
+Authentication failed → Clear state, notify user
+Rate limited → Wait + exponential backoff
+Partial failure → Save progress, resume later
+Security:
+
+Session cookie encrypted at rest (Windows DPAPI)
+No password storage
+HTTPS only
+Validate SSL certificates
+STORAGE LAYER (src/storage/)
+────────────────────────────────
+File: database.py
+Purpose: SQLite database for metadata and state
+
+Schema:
+
+
+CREATE TABLE chats (
+    chat_id TEXT PRIMARY KEY,
+    title TEXT,
+    url TEXT,
+    created_at TIMESTAMP,
+    updated_at TIMESTAMP,
+    last_synced TIMESTAMP,
+    message_count INTEGER,
+    word_count INTEGER,
+    content_hash TEXT,  -- For change detection
+    metadata JSON       -- Flexible additional data
+);
+
+CREATE TABLE messages (
+    message_id TEXT PRIMARY KEY,
+    chat_id TEXT,
+    role TEXT,  -- 'user' or 'assistant'
+    content TEXT,
+    timestamp TIMESTAMP,
+    vector_id TEXT,  -- Reference to FAISS index
+    FOREIGN KEY (chat_id) REFERENCES chats(chat_id)
+);
+
+CREATE TABLE sync_state (
+    key TEXT PRIMARY KEY,
+    value TEXT,
+    updated_at TIMESTAMP
+);
+
+CREATE INDEX idx_chat_updated ON chats(updated_at);
+CREATE INDEX idx_message_chat ON messages(chat_id);
+CREATE INDEX idx_message_timestamp ON messages(timestamp);
+Class: ChatDatabase
+Methods:
+
+store_chat(chat: ChatContent) -> bool
+get_chat(chat_id: str) -> ChatContent
+get_all_chats(filter: dict = None) -> List[ChatMetadata]
+update_sync_state(key: str, value: Any)
+get_sync_state(key: str) -> Any
+mark_chat_synced(chat_id: str, timestamp: datetime)
+File: vector_store.py
+Purpose: FAISS vector store for semantic search
+
+Class: ChatVectorStore
+Methods:
+
+init(storage_path: Path, embedding_model: str)
+index_chat(chat_id: str, messages: List[Message])
+search(query: str, max_results: int = 5) -> List[SearchResult]
+delete_chat(chat_id: str)
+rebuild_index()
+get_statistics() -> IndexStats
+Implementation:
+
+Use FAISS IndexFlatL2 for exact search
+Sentence transformers: 'all-MiniLM-L6-v2' (384 dims)
+Chunk messages: Max 512 tokens per chunk
+Store metadata: chat_id, message_id, timestamp, role
+Persistence: Save index to disk after updates
+Search Features:
+
+Semantic similarity search
+Time-based filtering (date range)
+Chat-specific search (within one chat)
+Role filtering (user vs assistant messages)
+Relevance scoring (distance → similarity)
+MCP SERVER (src/mcp/)
+─────────────────────────
+File: server.py
+Purpose: MCP protocol implementation using FastMCP
+
+Class: ChatHistoryMCPServer
+Base: FastMCP server
+
+Tools (5 total):
+
+[TOOL 1] sync_all_chats
+Purpose: Trigger manual full sync
+Parameters:
+
+force_full: bool (default False) - Full resync vs incremental
+max_chats: int (default None) - Limit for testing
+Returns:
+chats_synced: int
+chats_updated: int
+chats_skipped: int
+duration_seconds: float
+errors: List[str]
+[TOOL 2] search_chats
+Purpose: Semantic search over all chat history
+Parameters:
+
+query: str (required) - Search query
+max_results: int (default 5) - Number of results
+date_from: str (optional) - ISO date filter
+date_to: str (optional) - ISO date filter
+chat_id: str (optional) - Search within specific chat
+Returns:
+results: List[SearchResult]
+chat_id: str
+chat_title: str
+chat_url: str
+message_role: str
+message_content: str (excerpt)
+relevance_score: float
+timestamp: str
+context: str (surrounding messages)
+[TOOL 3] get_chat_full
+Purpose: Retrieve complete chat content
+Parameters:
+
+chat_id: str (required)
+format: str (default 'markdown') - 'markdown' or 'json'
+Returns:
+chat_id: str
+title: str
+url: str
+created_at: str
+messages: List[Message]
+role: str
+content: str
+timestamp: str
+[TOOL 4] list_recent_chats
+Purpose: List most recent chats
+Parameters:
+
+n: int (default 10) - Number of chats
+include_preview: bool (default True) - Include first message
+Returns:
+chats: List[ChatPreview]
+chat_id: str
+title: str
+url: str
+created_at: str
+updated_at: str
+message_count: int
+preview: str (first user message)
+[TOOL 5] get_sync_status
+Purpose: Server health and sync statistics
+Parameters: None
+Returns:
+
+total_chats: int
+total_messages: int
+last_sync: str (ISO timestamp)
+next_sync: str (ISO timestamp)
+sync_status: str ('idle', 'running', 'error')
+storage_size_mb: float
+vector_index_size: int
+errors: List[str] (recent errors)
+Server Configuration:
+
+Port: 3000 (configurable via env)
+Host: localhost (security: local only by default)
+Max connections: 10 concurrent clients
+Request timeout: 30 seconds
+Streaming: Disabled (not needed for this use case)
+BACKGROUND SYNC SERVICE (src/service/)
+──────────────────────────────────────────
+File: sync_scheduler.py
+Purpose: Background daemon for automatic syncing
+
+Class: SyncScheduler
+Methods:
+
+init(scraper: ClaudeWebScraper, database: ChatDatabase)
+start(interval_hours: int = 4)
+stop()
+trigger_sync_now()
+get_status() -> SchedulerStatus
+Implementation:
+
+Use APScheduler (BackgroundScheduler)
+Default: Sync every 4 hours
+Smart scheduling: Only sync during active hours (8 AM - 11 PM)
+Error handling: Max 3 retry attempts
+Logging: All sync operations logged
+Notifications: Windows Toast on sync completion
+Sync Logic:
+
+Check last_sync timestamp from database
+Query claude.ai for chats updated since last_sync
+Fetch content for new/updated chats only
+Store in database + vector store
+Update last_sync timestamp
+Log statistics
+File: windows_service.py
+Purpose: Windows service wrapper
+
+Class: ChatHistoryService
+Base: win32serviceutil.ServiceFramework
+Methods:
+
+SvcDoRun() - Main service loop
+SvcStop() - Graceful shutdown
+Implementation:
+
+Register as Windows service: "ClaudeChatHistoryMCP"
+Display name: "Claude Chat History MCP Server"
+Start type: Automatic (delayed start)
+Run as: Local System
+Dependencies: None
+Service Features:
+
+Auto-start with Windows
+Graceful shutdown handling
+Crash recovery (auto-restart)
+Event log integration
+Service control (start/stop/restart via sc.exe)
+Installation Script: install_service.bat
+
+
+@echo off
+python windows_service.py install
+sc config ClaudeChatHistoryMCP start= delayed-auto
+sc start ClaudeChatHistoryMCP
+pause
+═══════════════════════════════════════════════════════════════════
+SECURITY & COMPLIANCE
+═══════════════════════════════════════════════════════════════════
+
+Authentication:
+
+Session cookie encrypted with Windows DPAPI
+Cookie stored in: %APPDATA%\claude-chat-history-mcp\auth.enc
+No password storage
+User must provide cookie manually (one-time setup)
+Data Privacy:
+
+All data stored locally (no cloud)
+SQLite database: E:\chat_archive\chats.db
+FAISS index: E:\chat_archive\vectors.faiss
+Raw content: E:\chat_archive\raw\
+Encrypted at rest (BitLocker recommended)
+Rate Limiting:
+
+Max 10 requests/minute to claude.ai
+Exponential backoff on 429 errors
+Respect robots.txt (if exists)
+User-Agent: "ClaudeChatHistoryMCP/1.0"
+Error Recovery:
+
+Partial sync results saved on failure
+Resume from last successful chat
+Transaction-based database updates
+Automatic retry with backoff
+Logging:
+
+Log file: E:\chat_archive\logs\mcp_server.log
+Log rotation: Daily, keep 30 days
+Log levels: DEBUG, INFO, WARNING, ERROR
+Sensitive data redacted (no cookies/tokens in logs)
+═══════════════════════════════════════════════════════════════════
+TESTING REQUIREMENTS
+═══════════════════════════════════════════════════════════════════
+
+Unit Tests (src/tests/unit/)
+
+test_scraper.py: Web scraping logic
+test_database.py: SQLite operations
+test_vector_store.py: FAISS indexing/search
+test_mcp_server.py: MCP tool implementations
+Integration Tests (src/tests/integration/)
+
+test_sync_flow.py: End-to-end sync
+test_search_accuracy.py: Search quality
+test_mcp_client.py: MCP protocol compliance
+Performance Tests (src/tests/performance/)
+
+test_large_archive.py: 1000+ chats
+test_concurrent_search.py: Multiple clients
+test_sync_speed.py: Sync performance benchmarks
+Coverage Target: 80% minimum
+
+Test Data:
+
+Mock claude.ai responses (fixtures/claude_responses/)
+Sample chat data (fixtures/sample_chats/)
+Test database (tests/test.db - in-memory)
+═══════════════════════════════════════════════════════════════════
+DELIVERABLES
+═══════════════════════════════════════════════════════════════════
+
+File Structure:
+
+
+claude-chat-history-mcp/
+├── src/
+│   ├── scraper/
+│   │   ├── __init__.py
+│   │   ├── scraper.py
+│   │   └── auth.py
+│   ├── storage/
+│   │   ├── __init__.py
+│   │   ├── database.py
+│   │   └── vector_store.py
+│   ├── mcp/
+│   │   ├── __init__.py
+│   │   └── server.py
+│   ├── service/
+│   │   ├── __init__.py
+│   │   ├── sync_scheduler.py
+│   │   └── windows_service.py
+│   └── utils/
+│       ├── __init__.py
+│       ├── logger.py
+│       └── config.py
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── performance/
+├── fixtures/
+│   ├── claude_responses/
+│   └── sample_chats/
+├── config/
+│   ├── default.yaml
+│   └── windows_service.xml
+├── scripts/
+│   ├── install_service.bat
+│   ├── uninstall_service.bat
+│   ├── setup_auth.py
+│   └── test_connection.py
+├── docs/
+│   ├── README.md
+│   ├── INSTALLATION.md
+│   ├── CONFIGURATION.md
+│   ├── TROUBLESHOOTING.md
+│   └── API.md
+├── requirements.txt
+├── setup.py
+├── pyproject.toml
+└── .env.example
+Documentation Requirements:
+
+README.md: Overview, quick start
+INSTALLATION.md: Step-by-step Windows setup
+CONFIGURATION.md: All config options explained
+TROUBLESHOOTING.md: Common issues + solutions
+API.md: MCP tool specifications
+Example Code:
+
+BA integration example (examples/ba_integration.py)
+Claude Desktop config (examples/claude_desktop_config.json)
+Manual sync script (examples/manual_sync.py)
+═══════════════════════════════════════════════════════════════════
+CONFIGURATION
+═══════════════════════════════════════════════════════════════════
+
+config/default.yaml:
+
+
+server:
+  host: localhost
+  port: 3000
+  max_connections: 10
+  timeout_seconds: 30
+
+scraper:
+  rate_limit_rpm: 10  # Requests per minute
+  retry_attempts: 3
+  retry_delay_seconds: 5
+  user_agent: "ClaudeChatHistoryMCP/1.0"
+  max_concurrent_requests: 3
+
+storage:
+  base_path: "E:\\chat_archive"
+  database_file: "chats.db"
+  vector_index_file: "vectors.faiss"
+  raw_content_dir: "raw"
+  
+vector_search:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  dimensions: 384
+  chunk_size: 512
+  max_results_default: 5
+
+sync:
+  interval_hours: 4
+  active_hours_start: 8  # 8 AM
+  active_hours_end: 23   # 11 PM
+  incremental: true
+  max_chats_per_sync: null  # null = no limit
+
+logging:
+  level: INFO
+  log_file: "E:\\chat_archive\\logs\\mcp_server.log"
+  log_rotation: daily
+  log_retention_days: 30
+  redact_sensitive: true
+
+security:
+  cookie_storage: "%APPDATA%\\claude-chat-history-mcp\\auth.enc"
+  local_only: true  # Only accept localhost connections
+Environment Variables (.env):
+
+
+# MCP Server Configuration
+MCP_HOST=localhost
+MCP_PORT=3000
+
+# Storage Paths
+CHAT_ARCHIVE_BASE=E:\chat_archive
+
+# Logging
+LOG_LEVEL=INFO
+
+# Optional: Override sync interval
+SYNC_INTERVAL_HOURS=4
+═══════════════════════════════════════════════════════════════════
+QUALITY GATES
+═══════════════════════════════════════════════════════════════════
+
+Code Quality:
+✓ Type hints on all functions
+✓ Docstrings (Google style) on all public methods
+✓ No unused imports
+✓ PEP 8 compliant (via black + isort)
+✓ No security warnings (via bandit)
+
+Testing:
+✓ 80%+ code coverage
+✓ All unit tests pass
+✓ Integration tests pass
+✓ Performance benchmarks meet targets:
+- Sync 100 chats: < 5 minutes
+- Search query: < 1 second
+- Concurrent 10 clients: No timeouts
+
+Documentation:
+✓ README with quick start
+✓ Installation guide (Windows-specific)
+✓ Configuration reference
+✓ Troubleshooting guide
+✓ API documentation for MCP tools
+
+Security:
+✓ No hardcoded credentials
+✓ Encrypted auth storage
+✓ Rate limiting implemented
+✓ Input validation on all parameters
+✓ SQL injection prevention (parameterized queries)
+
+Performance:
+✓ FAISS index load time: < 5 seconds
+✓ Database queries: < 100ms (95th percentile)
+✓ Memory usage: < 500MB idle, < 2GB during sync
+
+═══════════════════════════════════════════════════════════════════
+DEPENDENCIES
+═══════════════════════════════════════════════════════════════════
+
+requirements.txt:
+
+
+# Core MCP
+fastmcp>=0.3.0
+
+# Web Scraping
+playwright>=1.40.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Storage
+sqlite3  # Built-in
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.0
+
+# Background Jobs
+APScheduler>=3.10.0
+
+# Windows Service
+pywin32>=306
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0
+cryptography>=41.0.0  # For cookie encryption
+
+# Logging
+loguru>=0.7.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.21.0
+Python Version: 3.13+
+
+═══════════════════════════════════════════════════════════════════
+SUCCESS CRITERIA
+═══════════════════════════════════════════════════════════════════
+
+Functional:
+✓ Syncs all chats from claude.ai successfully
+✓ Incremental sync works (only new/updated chats)
+✓ Semantic search returns relevant results
+✓ BA can connect and use all 5 MCP tools
+✓ Windows service starts automatically
+✓ Background sync runs every 4 hours
+
+Performance:
+✓ Initial sync of 100 chats: < 5 minutes
+✓ Incremental sync of 10 new chats: < 30 seconds
+✓ Search query response time: < 1 second
+✓ Memory usage stable (no leaks)
+
+Reliability:
+✓ Handles network errors gracefully
+✓ Recovers from partial sync failures
+✓ No data loss on crash (transactions)
+✓ Service auto-restarts on failure
+
+Usability:
+✓ One-command installation
+✓ Clear error messages
+✓ Comprehensive documentation
+✓ Easy troubleshooting
+
+═══════════════════════════════════════════════════════════════════
+POST-GENERATION TASKS (For Richard)
+═══════════════════════════════════════════════════════════════════
+
+Setup Authentication:
+
+python scripts/setup_auth.py
+# Follow prompts to extract session cookie from browser
+Install Windows Service:
+
+scripts\install_service.bat
+Test MCP Connection:
+
+python scripts/test_connection.py
+Configure BA to use MCP:
+Add to BA's MCP client configuration
+Test with: "Search our chat history for 'orchestrator'"
+Verify Auto-Sync:
+Wait 4 hours or trigger manually
+Check E:\chat_archive\logs\mcp_server.log
+═══════════════════════════════════════════════════════════════════
+NOTES FOR FEATURE BUILDER
+═══════════════════════════════════════════════════════════════════
+
+This is a COMPLEX feature (~20-25 files)
+Expected generation cost: $1.50 - $2.00
+Estimated implementation time: 6-8 hours
+High-quality gates required (production system)
+Windows-specific considerations critical
+Security is paramount (user's private chat data)
+CRITICAL SUCCESS FACTORS:
+
+Robust error handling (claude.ai changes can break scraper)
+Incremental sync (don't resync everything every time)
+Rate limiting (avoid getting blocked)
+Data integrity (transactions, no data loss)
+Windows service stability (must run 24/7 reliably)
+AUTO-FIX PRIORITIES:
+
+Import errors (high priority)
+Type hint errors (high priority)
+Security warnings (critical priority)
+Windows-specific path issues (high priority)
+═══════════════════════════════════════════════════════════════════
+END OF PROMPT
+═══════════════════════════════════════════════════════════════════

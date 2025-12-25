@@ -1,0 +1,101 @@
+INFO:ba_components.services.base_service:[MemoryService] Service created
+INFO:ba_memory_v2.core.memory_manager:Initializing Memory Manager...
+INFO:ba_memory_v2.embeddings.mpnet_embedder:Initializing MPNet embedder on device: cpu
+INFO:sentence_transformers.SentenceTransformer:Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+INFO:ba_memory_v2.embeddings.mpnet_embedder:Model loaded successfully. Embedding dimensions: 768
+INFO:ba_memory_v2.chunking.hybrid_chunker:Initialized HybridChunker (size=500, overlap=50)
+INFO:ba_memory_v2.storage.faiss_store:Initialized FAISS store with 768 dimensions
+INFO:ba_memory_v2.storage.faiss_store:Loaded index from E:\Building_Agent\ba_memory_v2\data\memory.faiss (59 vectors)
+INFO:ba_memory_v2.core.memory_manager:Loaded existing FAISS index
+INFO:ba_memory_v2.storage.sqlite_store:Initialized SQLite store at E:\Building_Agent\ba_memory_v2\data\memory.db
+INFO:ba_memory_v2.core.memory_manager:Neo4j disabled in config
+INFO:ba_memory_v2.core.memory_manager:Memory Manager initialized successfully
+INFO:ba_components.services.memory_service:Long-term Memory (FAISS) initialized successfully
+INFO:ba_components.services.memory_service:MemoryService created (Long-term: True)
+WARNING:Gegenspieler:Failed to init LLM Security Classifier: 'Config' object has no attribute 'get_string'
+INFO:Gegenspieler:Gegenspieler initialized
+INFO:ba_components.meister_bridge_v3:Gegenspieler enabled
+INFO:Arbeiter:Arbeiter module initialized
+INFO:Analyzer:Analyzer module initialized
+INFO:Coder:Coder module initialized
+INFO:Meister:Meister module initialized
+INFO:Meister:Module registered: analyzer
+INFO:Meister:Module registered: coder
+INFO:Meister:Module registered: arbeiter
+INFO:ba_components.helpers.tool_helpers:\U0001f527 Initializing FeatureToolLoader (singleton)
+INFO:ba_components.helpers.tool_helpers:   Features dir: E:\Building_Agent\features
+INFO:feature_integration.tool_loader:Scanning features directory: E:\Building_Agent\features
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: ba_remember
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: ba_recall
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: ba_memory_stats
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: ba_check_consistency
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: ba_list_knowledge
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: ba_forget
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_recent_logs
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_warnings
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_errors
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_log_statistics
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: search_logs
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_system_health
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_component_status
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: ba_introspect
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: search_chat_history
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_recent_chats
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: conversation_recall
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: conversation_summarize
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: conversation_timeline
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: conversation_context
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: analyze_documents
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: cross_reference
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: check_source_quality
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: build_feature
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: list_directory
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: read_file
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_file_info
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: search_files
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: create_file
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: write_file
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: edit_file
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: move_file
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: copy_file
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: delete_file
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: create_directory
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: delete_directory
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: list_uploaded_files
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: get_uploaded_file_path
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: upload_file_from_path
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: delete_uploaded_file
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: memcord_search
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: memcord_query
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: memcord_list_recent
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: memcord_connect
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: memcord_status
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: create_workflow
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: execute_workflow
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: compose_tool
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: list_workflows
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: search_web
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: fetch_url
+INFO:feature_integration.tool_loader:\u2713 Loaded tool: search_and_fetch
+INFO:feature_integration.tool_loader:Tool loading complete: 52 loaded, 0 failed
+INFO:ba_components.helpers.tool_helpers:\u2705 FeatureToolLoader initialized with 52 tools
+INFO:ba_components.meister_bridge_v3:[ToolLoaderAdapter] Initialized with 52 tools
+INFO:ba_components.meister_bridge_v3:ToolService adapter created with 52 tools
+INFO:ba_components.meister_bridge_v3:All modules initialized
+INFO:meister.governance:Loaded constitutional rules from E:\Building_Agent\features\meister_poc\src\config\constitutional_rules.yaml
+INFO:meister.governance:Governance engine initialized with 13 rules
+INFO:meister.storage.sqlite:SQLite database initialized: E:\Building_Agent\features\meister_poc\data\meister.db
+INFO:meister.storage:State manager initialized
+INFO:meister.memory:Project memory manager initialized
+INFO:meister.llm.ollama:Ollama client initialized: http://localhost:11434, model=phi3:mini
+INFO:meister.core:MEISTER system initialized
+INFO:ba_components.meister_bridge_v3:Connected to Meister POC
+INFO:ba_components.meister_bridge_v3:MeisterBridge V3 initialized (Gegenspieler: True)
+Traceback (most recent call last):
+  File "E:\Building_Agent\test_performance.py", line 212, in <module>
+    print("  \u26a0\ufe0f  MeisterBridge extrem langsam (>60s)")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\richa\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 2-3: character maps to <undefined>

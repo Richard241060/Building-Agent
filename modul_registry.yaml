@@ -1,0 +1,177 @@
+# Modul Registry Configuration
+# Defines all available specialized modules
+
+version: "1.0"
+
+# Module Categories
+categories:
+  - conversation
+  - code
+  - analysis
+  - documentation
+  - tools
+
+# Module Definitions
+modules:
+  # CONVERSATION MODULES
+  contact:
+    id: contact
+    name: "Kontakt"
+    category: conversation
+    role: conversation_specialist
+    description: "Primary user interface - natural dialogue, user-friendly responses"
+    model: llama3.1:8b
+    fallback: qwen2.5:7b
+    strengths:
+      - natural_dialogue
+      - user_empathy
+      - clear_explanations
+      - german_language
+    use_cases:
+      - general_questions
+      - greetings
+      - explanations
+      - help_requests
+    priority: 100  # Highest priority
+    
+  # CODE MODULES
+  coder:
+    id: coder
+    name: "Coder"
+    category: code
+    role: code_generator
+    description: "Code generation, implementation, refactoring"
+    model: qwen2.5-coder:14b
+    fallback: qwen2.5:7b
+    strengths:
+      - code_generation
+      - implementation
+      - debugging
+      - refactoring
+    use_cases:
+      - write_function
+      - implement_feature
+      - fix_bug
+      - refactor_code
+    priority: 90
+    
+  debugger:
+    id: debugger
+    name: "Debugger"
+    category: code
+    role: error_analyzer
+    description: "Error analysis, debugging, problem solving"
+    model: qwen2.5-coder:14b
+    fallback: qwen2.5:7b
+    strengths:
+      - error_analysis
+      - debugging
+      - problem_solving
+      - log_analysis
+    use_cases:
+      - analyze_error
+      - fix_bug
+      - investigate_issue
+    priority: 85
+    
+  # ANALYSIS MODULES
+  analyst:
+    id: analyst
+    name: "Analyst"
+    category: analysis
+    role: system_analyst
+    description: "System analysis, architecture planning, design decisions"
+    model: qwen2.5:32b  # Requires hardware upgrade
+    fallback: qwen2.5:14b
+    strengths:
+      - system_analysis
+      - architecture_design
+      - planning
+      - decision_making
+    use_cases:
+      - analyze_system
+      - design_architecture
+      - plan_feature
+      - evaluate_options
+    priority: 80
+    requires_upgrade: true
+    
+  # DOCUMENTATION MODULES
+  documenter:
+    id: documenter
+    name: "Documenter"
+    category: documentation
+    role: documentation_specialist
+    description: "Technical documentation, API docs, user guides"
+    model: qwen2.5:14b
+    fallback: qwen2.5:7b
+    strengths:
+      - technical_writing
+      - api_documentation
+      - user_guides
+      - markdown_formatting
+    use_cases:
+      - write_docs
+      - create_readme
+      - document_api
+      - explain_feature
+    priority: 75
+
+# Module Selection Rules
+selection_rules:
+  # Conversation takes precedence for general queries
+  - pattern: "^(hallo|hi|guten|wie geht|danke)"
+    module: contact
+    confidence: 0.95
+    
+  - pattern: "(erklär|erkläre|was ist|wie funktioniert)"
+    module: contact
+    confidence: 0.80
+    
+  # Code-related patterns
+  - pattern: "(schreib|implementier|code|funktion|class)"
+    module: coder
+    confidence: 0.90
+    
+  - pattern: "(fehler|error|bug|funktioniert nicht)"
+    module: debugger
+    confidence: 0.85
+    
+  # Analysis patterns
+  - pattern: "(analysier|architektur|design|plan)"
+    module: analyst
+    confidence: 0.85
+    
+  # Documentation patterns
+  - pattern: "(dokumentier|readme|docs|anleitung)"
+    module: documenter
+    confidence: 0.80
+
+# Default module (when no pattern matches)
+default_module: contact
+
+# Module loading strategy
+loading:
+  preload:
+    - contact  # Always preload contact module
+  lazy_load:
+    - coder
+    - debugger
+    - analyst
+    - documenter
+  
+# Module communication protocol
+communication:
+  # Meister asks module to execute task
+  request_format:
+    task_type: string
+    task_description: string
+    context: dict
+    constraints: dict
+  
+  # Module returns result to Meister
+  response_format:
+    success: boolean
+    result: string
+    metadata: dict
+    module_id: string

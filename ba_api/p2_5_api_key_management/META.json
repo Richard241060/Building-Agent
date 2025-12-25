@@ -1,0 +1,13 @@
+{
+  "feature_name": "p2_5_api_key_management",
+  "total_cost": 0.23022800000000002,
+  "calls": 4,
+  "files_generated": 30,
+  "timestamp": "2025-12-05T16:23:15.393861",
+  "quality_gates": {
+    "total_issues": 131,
+    "total_fixes": 130,
+    "all_passed": true,
+    "files_with_issues": 0
+  }
+}

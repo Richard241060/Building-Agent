@@ -1,0 +1,20 @@
+"""Module system for Building Agent.
+
+Provides specialized modules for different tasks:
+- Kontakt: Conversational specialist (primary user interface)
+- Coder: Code generation
+- Debugger: Error analysis
+- Analyst: System analysis
+- Documenter: Documentation
+"""
+
+from ba_components.modules.registry import ModulRegistry, ModuleInfo, get_module_registry
+from ba_components.modules.kontakt import KontaktModul, create_kontakt_module
+
+__all__ = [
+    'ModulRegistry',
+    'ModuleInfo',
+    'get_module_registry',
+    'KontaktModul',
+    'create_kontakt_module',
+]

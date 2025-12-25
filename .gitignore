@@ -49,3 +49,9 @@ models/
 # Temp
 temp/
 tmp/
+
+# Sensitive data
+data/chats/
+data/chats_backup/
+*.env
+

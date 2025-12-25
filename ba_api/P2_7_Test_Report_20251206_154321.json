@@ -1,0 +1,59 @@
+{
+  "timestamp": "2025-12-06T15:43:21.472467",
+  "summary": {
+    "total": 8,
+    "passed": 2,
+    "failed": 6,
+    "success_rate": "25.0%"
+  },
+  "tests": [
+    {
+      "name": "1.1 Create Feature (Local)",
+      "passed": false,
+      "duration": 2.0454142093658447,
+      "details": "HTTP 404: {\"detail\":\"Not Found\"}"
+    },
+    {
+      "name": "1.2 Create Feature (via NAS)",
+      "passed": false,
+      "duration": 0.032274723052978516,
+      "details": "HTTP 404: {\"detail\":\"Not Found\"}"
+    },
+    {
+      "name": "2.1 Invalid JSON Structure",
+      "passed": false,
+      "duration": 2.065915584564209,
+      "details": "Wrong status: 404 vs 422"
+    },
+    {
+      "name": "2.2 Missing Required Field",
+      "passed": false,
+      "duration": 2.0596721172332764,
+      "details": "Wrong status: 404 vs 422"
+    },
+    {
+      "name": "2.3 Invalid Feature Name",
+      "passed": false,
+      "duration": 2.047910690307617,
+      "details": "Wrong status: 404 vs 400"
+    },
+    {
+      "name": "3.1 Health Check (Local)",
+      "passed": true,
+      "duration": 2.054669666290283,
+      "details": "Slower than threshold but functional"
+    },
+    {
+      "name": "3.2 Health Check (via NAS)",
+      "passed": true,
+      "duration": 0.04365134239196777,
+      "details": "Avg 44ms"
+    },
+    {
+      "name": "3.3 List Features (Local)",
+      "passed": false,
+      "duration": 0,
+      "details": "division by zero"
+    }
+  ]
+}

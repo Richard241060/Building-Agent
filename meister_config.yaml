@@ -1,0 +1,185 @@
+# Meister Configuration
+# Pluggable orchestration - change models without code changes
+
+# LLM-basierte Task-Klassifikation (WP 2.1)
+# Bei true: Nutzt TaskIntentClassifier mit qwen2.5:7b
+# Bei false: Nutzt keyword-basierte Klassifikation (schneller, aber weniger genau)
+meister:
+  use_llm_task_classification: true  # Aktiviert LLM-Klassifikation mit Clarification
+
+# Core Meister Model (austauschbar)
+meister_core_model: "phi3:mini"
+
+# Decision Strategy
+decision_engine:
+  type: "hybrid"  # hybrid, rule_only, llm_only
+  
+  # Rule-based routing (80% of requests)
+  rules:
+    - name: "file_operations"
+      patterns: ["create file", "create a file", "make file", "edit file", "write file", "write to file", "read file", "list directory", "delete file", "move file", "zeige", "liste", "ordner", "verzeichnis"]
+      action: "ANSWER_LOCALLY"  # ✅ FIX: Kontakt kann Tools nutzen!
+      model: "llama3.1:8b"  # Kontakt's Model
+      confidence: 0.95
+      reason: "File operations handled by Kontakt with ToolOrchestrator"
+    
+    - name: "web_search_explicit"
+      patterns: ["search", "google", "find online", "fetch url", "http://", "https://", "www.", "suche", "recherchier", "schau nach"]
+      action: "ANSWER_LOCALLY"
+      model: "llama3.1:8b"
+      confidence: 0.95
+      reason: "Web search handled by Kontakt with Brave Search"
+    
+    - name: "current_info_german"
+      patterns: ["aktuell", "heute", "neueste", "jetzt", "momentan", "wetter", "wetter heute", "wetter morgen", "wie ist das wetter", "wie wird das wetter", "preis", "kurs", "nachrichten", "wer ist der", "was ist der aktuelle", "wie ist der aktuelle"]
+      action: "ANSWER_LOCALLY"
+      model: "llama3.1:8b"
+      confidence: 0.90
+      reason: "Current information queries handled by Kontakt with web search"
+    
+    - name: "code_questions"
+      patterns: ["code", "function", "implement", "debug", "syntax"]
+      action: "ANSWER_LOCALLY"
+      model: "qwen2.5-coder:14b"
+      confidence: 0.90
+      reason: "Code questions handled by specialized code model"
+    
+    - name: "architecture_design"
+      patterns: ["architecture", "design pattern", "system design", "scalable system", "scalability", "design a system"]
+      action: "ANSWER_LOCALLY"
+      model: "qwen2.5:7b"
+      confidence: 0.85
+      reason: "Architecture questions handled by general reasoning model"
+    
+    - name: "knowledge_questions"
+      patterns: ["what is", "why", "how", "explain", "decision", "component", "pattern"]
+      action: "ANSWER_LOCALLY"
+      model: "qwen2.5:7b"
+      confidence: 0.85
+      reason: "Knowledge questions answered locally with context"
+    
+    - name: "build_requests"
+      patterns: ["build feature", "create feature", "develop feature", "implement feature"]
+      action: "DELEGATE_CLAUDE_TOOLS"
+      confidence: 0.85
+      reason: "Build requests need tools and complex reasoning"
+    
+    - name: "trivial_greetings"
+      patterns: ["hi", "hello", "hallo", "hey", "thanks", "danke"]
+      action: "ANSWER_LOCALLY"
+      model: "phi3:mini"
+      confidence: 1.0
+      reason: "Trivial responses don't need large models"
+  
+  # LLM Consultation (20% of requests - bei Unsicherheit)
+  llm_consultation:
+    enabled: true
+    model: "qwen2.5:7b"  # Smaller/faster than :32b (was too slow)
+    threshold: 0.7  # If rule confidence < 0.7 → ask Oracle
+    timeout: 60  # Seconds for Oracle response
+    prompt_template: |
+      Given this user request: "{request}"
+      
+      Available models and their specializations:
+      {models}
+      
+      Which model is best suited for this request?
+      Consider: task type, complexity, required capabilities
+      
+      Respond ONLY with JSON:
+      {{
+        "model": "model_identifier",
+        "action": "ANSWER_LOCALLY or DELEGATE_CLAUDE_TOOLS",
+        "reason": "brief explanation",
+        "confidence": 0.0-1.0
+      }}
+
+# Model Registry
+orchestration_models:
+  # Ollama Local Models
+  ollama:
+    - id: "phi3:mini"
+      name: "Phi-3 Mini"
+      provider: "ollama"
+      speed: "very_fast"
+      quality: "medium"
+      specialization: "quick_qa"
+      cost_per_1k: 0.0
+      context_window: 4096
+      cached: true
+    
+    - id: "qwen2.5:7b"
+      name: "Qwen 2.5 7B"
+      provider: "ollama"
+      speed: "fast"
+      quality: "high"
+      specialization: "general_reasoning"
+      cost_per_1k: 0.0
+      context_window: 32768
+      cached: true
+    
+    - id: "qwen2.5-coder:14b"
+      name: "Qwen 2.5 Coder 14B"
+      provider: "ollama"
+      speed: "medium"
+      quality: "very_high"
+      specialization: "code_generation"
+      cost_per_1k: 0.0
+      context_window: 32768
+      cached: false
+      load_on_demand: true
+    
+    - id: "llama3.1:8b"
+      name: "Llama 3.1 8B"
+      provider: "ollama"
+      speed: "fast"
+      quality: "high"
+      specialization: "general"
+      cost_per_1k: 0.0
+      context_window: 128000
+      cached: false
+      load_on_demand: true
+  
+  # External APIs
+  groq:
+    - id: "llama-3.3-70b-versatile"
+      name: "Llama 3.3 70B"
+      provider: "groq"
+      speed: "very_fast"
+      quality: "very_high"
+      specialization: "general"
+      cost_per_1k: 0.0001
+      context_window: 128000
+  
+  claude:
+    - id: "claude-haiku-4-5-20251001"
+      name: "Claude Haiku 4.5"
+      provider: "claude"
+      speed: "fast"
+      quality: "high"
+      specialization: "tools"
+      cost_per_1k: 0.005
+      context_window: 200000
+    
+    - id: "claude-sonnet-4-20250514"
+      name: "Claude Sonnet 4"
+      provider: "claude"
+      speed: "medium"
+      quality: "very_high"
+      specialization: "complex_tools"
+      cost_per_1k: 0.010
+      context_window: 200000
+
+# Model Loading Strategy
+model_loading:
+  auto_load: true
+  preload_models: ["phi3:mini", "qwen2.5:7b"]
+  load_on_demand: ["qwen2.5-coder:14b", "qwen2.5:32b", "llama3.1:8b"]
+  unload_after_idle_minutes: 30
+  max_concurrent_models: 3
+
+# Fallback Strategy
+fallback:
+  primary: "qwen2.5:7b"
+  secondary: "groq:llama-3.3-70b-versatile"
+  emergency: "claude-haiku-4-5-20251001"

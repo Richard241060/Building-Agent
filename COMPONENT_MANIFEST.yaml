@@ -1,0 +1,26 @@
+components:
+  hot_reload:
+    dependencies:
+    - watchdog
+    description: Hot-reload system for plugins
+    path: E:\Building_Agent\plugin_system\hot_reload
+    status: stable
+    test_coverage: 0.0
+    version: 1.0.0
+  memory_rag:
+    dependencies:
+    - chromadb
+    description: ChromaDB-based memory and RAG system
+    path: E:\Building_Agent\data\chroma_db
+    status: stable
+    test_coverage: 0.0
+    version: 1.0.0
+  plugin_system:
+    dependencies:
+    - watchdog
+    description: Complete plugin system with hot-reload
+    path: E:\Building_Agent\plugin_system
+    status: stable
+    test_coverage: 0.87
+    version: 1.0.0
+version: '1.0'
